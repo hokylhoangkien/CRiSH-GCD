@@ -6,7 +6,7 @@ propose boundaries; Keep, Abstain and Move define candidate edits; a cloned
 projector step and separate legal-label probes decide which edits enter training.
 The implementation uses corrected **Euclidean SelEx** with DINOv2.
 
-[Read the paper](btl-dl/report/report.pdf) · [Overleaf sources](https://github.com/hokylhoangkien/CRiSH-GCD/releases/tag/coursework-2026-12-03-r2) · [Trained model](checkpoints/README.md)
+[Read the paper](btl-dl/report/report.pdf) · [Overleaf sources](https://github.com/hokylhoangkien/CRiSH-GCD/releases/latest) · [Trained model](checkpoints/README.md)
 
 ## Setup
 

@@ -29,6 +29,14 @@
 \definecolor{stTrain}{RGB}{90,90,90}
 \newcommand{\Dl}{\DL}
 \newcommand{\Lcal}{\LL}
+\newcommand{\reporttable}[1]{%
+  \begingroup
+  \small
+  \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{1.12}%
+  \input{generated/#1}%
+  \endgroup
+}
 \begin{document}
 \title{CRiSH-GCD: Counterfactual Correction of Multilevel Pseudo-Supervision for Generalized Category Discovery}
 \titlerunning{Counterfactual Correction for Generalized Category Discovery}
@@ -365,7 +373,7 @@ trainval/test protocol. Table~\ref{tab:data} gives observed membership counts.
 \caption{Training-pool composition from archived readiness records. Old/New
 counts refer to the evaluated unlabeled pool. All images are used within the
 benchmark's transductive training setting.}
-\label{tab:data}\centering\input{generated/dataset_counts.tex}
+\label{tab:data}\centering\reporttable{dataset_counts.tex}
 \end{table}
 
 The datasets contain subtle within-domain differences, making representation
@@ -445,8 +453,7 @@ of GCD, SimGCD and $\mu$GCD~\cite{selex,mugcd}. Corrected SelEx is the pinned
 README's three-seed mean. CRiSH rows are observed summaries; schedules,
 selection conventions and source revisions are not fully matched.}
 \label{tab:comparison}\centering
-\begingroup\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{\input{generated/comparison.tex}}\endgroup
+\reporttable{comparison.tex}
 \end{table}
 
 CRiSH's summary All values are 84.0/82.8/79.3\% on CUB/Cars/Aircraft.
@@ -473,7 +480,7 @@ that behavior.
 group under the same conditions; its raw artifacts are pending verification.
 Both rows use the All-based summary convention. Bold and underline mark the
 higher and second value per column.}
-\label{tab:cars-baseline}\centering\input{generated/cars_baseline.tex}
+\label{tab:cars-baseline}\centering\reporttable{cars_baseline.tex}
 \end{table}
 
 These values provide a direct group-run reference beyond the published
@@ -501,8 +508,7 @@ values are marked per metric. Full and newer controls share recorded
 configuration settings apart from policy flags but differ in source
 fingerprints; these are preliminary observations, not replicated causal effects.}
 \label{tab:ablation}\centering
-\begingroup\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{\input{generated/ablation.tex}}\endgroup
+\reporttable{ablation.tex}
 \end{table}
 
 \paragraph{Action set.}
@@ -534,7 +540,7 @@ performance degradation; they are retained alongside the main summaries.
 \caption{CUB per-seed summary results and descriptive variability (\%).
 Two seeds are insufficient for a stable uncertainty estimate; no paired
 baseline is available.}
-\label{tab:seeds}\centering\input{generated/cub_summary.tex}
+\label{tab:seeds}\centering\reporttable{cub_summary.tex}
 \end{table}
 
 \subsection{Interventions and Recorded Cost}
@@ -552,7 +558,7 @@ Epoch-loop sums include extraction, repair and SGD, but exclude startup,
 checkpoint writing, evaluation workers and downtime. Memory is peak PyTorch
 allocated memory, not total GPU use; costs are not compared across tasks as
 an algorithmic efficiency ranking.}
-\label{tab:compute}\centering\input{generated/compute_results.tex}
+\label{tab:compute}\centering\reporttable{compute_results.tex}
 \end{table}
 
 No matched baseline overhead, inference latency or throughput is available,
@@ -751,7 +757,7 @@ of instability.
 \caption{Cars at training completion (\%). Bold and underline mark the
 highest and second distinct values within each column. Source and replication
 limitations also apply to these measurements.}
-\label{tab:completion}\centering\input{generated/completion_cars.tex}
+\label{tab:completion}\centering\reporttable{completion_cars.tex}
 \end{table}
 
 \begin{figure}[p]

@@ -20,8 +20,9 @@ def marked(values, precision):
 
 
 def table(name,columns,header,rows):
-    (HERE/'generated'/name).write_text('\\begin{tabular}{'+columns+'}\\toprule\n'+header+r' \\ \midrule'+'\n'+
-        '\n'.join(' & '.join(map(str,row))+r' \\' for row in rows)+'\n\\bottomrule\\end{tabular}\n')
+    columns=columns.replace('@{}','').replace('|','')
+    (HERE/'generated'/name).write_text('\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}'+columns+'@{}}\\toprule\n'+header+r' \\ \midrule'+'\n'+
+        '\n'.join((r'\addlinespace[3pt]'+'\n' if name=='comparison.tex' and i>0 and row[0] else '')+' & '.join(map(str,row))+r' \\' for i,row in enumerate(rows))+'\n\\bottomrule\\end{tabular*}\n')
 
 
 def main():
@@ -43,9 +44,11 @@ def main():
     labels=[s['label'] for s in sources]+[r'CRiSH-GCD (observed)']
     values=[s['values'] for s in sources]+[full]
     cells=list(zip(*(marked([v[i] for v in values],1) for i in range(9))))
-    header=(r' & \multicolumn{3}{c}{CUB-200} & \multicolumn{3}{c}{Cars} & \multicolumn{3}{c}{Aircraft} \\'+'\n'+
-            r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}'+'\n'+r'Method & All & Old & New & All & Old & New & All & Old & New')
-    table('comparison.tex','@{}l*{9}{r}@{}',header,[[name,*row] for name,row in zip(labels,cells)])
+    rows=[]
+    for d,dataset in enumerate(('CUB-200','Cars','Aircraft')):
+        for i,name in enumerate(labels):
+            rows.append([dataset if i==0 else '',name,*cells[i][3*d:3*d+3]])
+    table('comparison.tex','llrrr',r'Dataset & Method & All & Old & New',rows)
     cars={r['variant']:r for r in records if r['config']['dataset_name']=='scars'}
     order=('no_abstain','evidence_only','random_proposal','full')
     labels=('Without Abstain','Evidence-only','Random priority','Full CRiSH-GCD')

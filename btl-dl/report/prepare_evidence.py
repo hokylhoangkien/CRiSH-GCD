@@ -87,10 +87,10 @@ def table(filename, header, rows, columns):
     if filename not in ("dataset_counts.tex", "compute_results.tex"):
         return
     # The manuscript supplies captions and float placement; this file supplies data.
-    text = '\\begin{tabular}{' + columns + '}\\toprule\n'
+    text = '\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}' + columns + '@{}}\\toprule\n'
     text += header + r' \\ \midrule' + '\n'
     text += '\n'.join(' & '.join(map(str, row)) + r' \\' for row in rows)
-    text += '\n\\bottomrule\\end{tabular}\n'
+    text += '\n\\bottomrule\\end{tabular*}\n'
     (HERE / 'generated' / filename).write_text(text)
 
 
@@ -182,7 +182,7 @@ def main():
     table('main_results.tex','Dataset & All (\\%) & Old (\\%) & New (\\%)',
         [[s['dataset']]+[f"{100*s['final'][k]:.2f}" for k in ('all_acc','old_acc','new_acc')]
          for s in summaries],'lrrr')
-    table('dataset_counts.tex',r'Dataset & $K_{\rm K}/K_{\rm N}$ & Labeled & Unlabeled & Old/New in unlabeled',
+    table('dataset_counts.tex',r'Dataset & $K_{\rm K}/K_{\rm N}$ & Labeled & Unlabeled & \shortstack[r]{Old/New\\in unlabeled}',
         [[s['dataset'],f"{s['readiness']['split']['known_count']}/{s['readiness']['split']['novel_count']}",
           s['readiness']['data_counts']['labeled'],s['final']['n_unlabeled'],
           f"{s['final']['n_old']}/{s['final']['n_new']}"] for s in summaries],'lrrrr')
@@ -202,7 +202,7 @@ def main():
         [[s['dataset'],s['refresh_count'],s['action_kinds'].get('move',0),
           s['action_kinds'].get('abstain',0),f"{s['refresh_seconds_logged']:.1f}"]
          for s in summaries],'lrrrr')
-    table('compute_results.tex',r'Dataset & Epochs logged & Epoch-loop sum (h) & Peak alloc. (GiB)',
+    table('compute_results.tex',r'Dataset & \shortstack[r]{Epochs\\logged} & \shortstack[r]{Epoch-loop\\sum (h)} & \shortstack[r]{Peak allocated\\memory (GiB)}',
         [[s['dataset'],f"{s['training_first_epoch']}--{s['training_last_epoch']}",
           f"{s['epoch_loop_seconds_logged']/3600:.2f}",f"{s['max_cuda_allocated_gib']:.2f}"]
          for s in summaries],'lrrr')
