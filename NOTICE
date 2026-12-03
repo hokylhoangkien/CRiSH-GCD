@@ -1,35 +1,24 @@
-Third-party code and provenance
+Third-party software
 
-upstream/HypCD is unmodified, from https://github.com/Visual-AI/HypCD,
-pinned at ffc895b7ff38be8502bb7e3bd851f1d2a55dff73. Source archives include
-a hash-verified snapshot of the same commit instead of Git metadata.
+SelEx
+  Source: https://github.com/SarahRastegar/SelEx
+  Revision: d8107b5458f3337b2d5342f79345a976037a1265
+  Copyright (c) 2024 Sarah Rastegar. MIT license: upstream/SelEx/LICENSE.
+  The vendored reference is unmodified. selex_runtime adapts its configuration,
+  data access, hierarchy extraction and evaluation to the CRiSH training loop.
 
-The reference losses, hierarchy extraction and evaluation in gcd_runtime/trainer.py,
-the objective adapter in crish/loss.py, the shared loop in crish/training.py,
-and the USE/SSE arithmetic in crish/rebuild.py derive from
-train/train_HypSelEx.py at that commit. Copyright (c) 2025 Visual AI Lab.
-The complete MIT notice is retained in LICENSES/HypCD-MIT.txt.
+Meta DINO/DINOv2 model code
+  Original copyright notices remain in upstream/SelEx/models/ and its layers.
+  Apache License 2.0: LICENSES/Apache-2.0.txt.
 
-audit/baseline_trace.py loads hashed reference definitions solely for audit/tests.
-The reference LabelSmoothingLoss, SupConLoss and info_nce_logits definitions
-remain unchanged. CRiSH repair, legal probes and projector lookahead are
-experimental extensions; source reuse is not a novelty claim.
+Shared training and target-rebuild utilities
+  Portions derive from Visual AI Lab's 2025 implementation:
+  https://github.com/Visual-AI/HypCD/tree/ffc895b7ff38be8502bb7e3bd851f1d2a55dff73
+  Their required MIT copyright and permission notice is retained in
+  LICENSES/THIRD_PARTY_NOTICES.txt. This is source attribution, not a runtime
+  dependency or a claim that the present method uses hyperbolic geometry.
 
-gcd_runtime/kmeans.py derives from methods/clustering/faster_mix_k_means_pytorch.py
-at the same upstream commit. It preserves the two optimization phases and adds
-empty-cluster relocation of unanchored rows, degenerate initialization handling,
-device portability, finite-input checks and bounded iteration diagnostics.
-These numerical policies are shared by CRiSH and B0, not a new research method.
-
-Backbones, manifold operations, dataset loaders and evaluation helpers are
-imported from the pinned upstream source and retain their original notices,
-including Meta's notices in the transformer modules. Dependencies and pretrained
-weights retain their respective licenses. No datasets or weights are distributed.
-
-The separate selex_runtime path derives its Euclidean USE/SSE definitions,
-joint coarse grouping and setup from SarahRastegar/SelEx, MIT licensed,
-commit d8107b5458f3337b2d5342f79345a976037a1265. Unmodified source and split
-metadata are in upstream/SelEx with a SHA256 manifest. See upstream/SelEx/LICENSE.
-CRiSH is applied to that SelEx supervision; no hyperbolic mapping or loss is
-used by this path. Its fixed-final SS-v2 reporting policy and isolated workers
-are runtime choices, not claims of exact reproduction of published tables.
+CRiSH's proposal rules, structural interventions and probe-based controller
+are in crish/. Dataset images and pretrained weights are obtained separately
+under their providers' terms. The trained model is distributed as a separate
+release asset with its original configuration and source provenance.

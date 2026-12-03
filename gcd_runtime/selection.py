@@ -9,7 +9,7 @@ from .metrics import atomic_json, read_rows, write_epoch
 from .readiness import sha256
 
 BEST_NAME = 'backbone_best_old_test.pt'
-BEST_FORMAT = 'hypcd_best_old_test_v2_v1'
+BEST_FORMAT = 'gcd_best_old_test_v2_v1'
 TEST_PROTOCOL = 'plain_kmeans_disjoint_test'
 
 

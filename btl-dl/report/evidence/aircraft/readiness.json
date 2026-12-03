@@ -1,0 +1,42 @@
+{
+  "dataset_name": "aircraft",
+  "upstream_sha": "d8107b5458f3337b2d5342f79345a976037a1265",
+  "upstream_kind": "verified_selex_snapshot",
+  "split": {
+    "sha256": "2a2481307cec7821721d6a73c1a3ca77db7e657649e043d1a83aa7dd81a5a194",
+    "known_count": 50,
+    "novel_count": 50,
+    "novel_groups": {
+      "Hard": 13,
+      "Medium": 17,
+      "Easy": 20
+    }
+  },
+  "weight_sha256": "73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71",
+  "annotation_sha256": {
+    "data/images_variant_trainval.txt": "9972e34e45d4f1dff88888a1e99adb480e0a093982e3ac4382b2de4d3615f8da",
+    "data/images_variant_test.txt": "06b5f65d559c399d6887d660dcec09dbf661576c0f3bd85e981e976b2bed3511"
+  },
+  "data_counts": {
+    "labeled": 1666,
+    "unlabeled": 5001,
+    "disjoint_test": 3333,
+    "known_classes": 50,
+    "novel_classes": 50
+  },
+  "cuda_verified": true,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.4.1+cu121",
+  "gpu_memory_bytes": 25314721792,
+  "head_dimension": 65536,
+  "real_image_backward": true,
+  "disjoint_selection_probe": {
+    "device": "cuda",
+    "backend": "kmeans_pytorch",
+    "backend_version": "0.3",
+    "backend_git_commit": "f7f36bd1cb4e3a761d73d584866d0a9c6b4d2805",
+    "legacy_cpu_fixture_backend": false,
+    "backend_function_sha256": "57fb7efd87c6d928dc2356fc50aefca3f57d04c2a08e801ed858c96ebd2fc1bb"
+  },
+  "synthetic_probe_not_benchmark": true
+}

@@ -12,15 +12,15 @@ import torch
 from crish.partition_audit import audit_stack
 from .config import CrishSettings
 from .engine import CrishEngine
-from .loss import hypselex_loss
+from .loss import default_loss
 from .diagnostics import supervision_dose
 
 
 def train_strict(head, model, train_loader, merge_loader, args, runtime, *,
-                 objective=hypselex_loss, extractor=None):
+                 objective=default_loss, extractor=None):
     if extractor is None:
-        from gcd_runtime import trainer
-        extractor = trainer.extract_labeled_protos
+        from selex_runtime.hierarchy import extract_state
+        extractor = lambda model, loader, settings: extract_state(model, loader, settings, runtime)
     args.use_target_normalization = runtime.config.get('use_target_normalization', 'legacy')
     args.method = runtime.config['method']
     args.pair_reliability = runtime.config.get('pair_reliability')

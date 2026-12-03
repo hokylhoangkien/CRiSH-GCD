@@ -25,7 +25,7 @@ from crish.sampling import balanced_known_folds, global_neighbor_pool, known_fol
 from crish.scoring_batch import scoring_ids
 from crish.stability import partition_stability
 from .config import CrishSettings
-from .loss import hypselex_loss
+from .loss import default_loss
 from .ablation import order_boundaries, filter_actions, evidence_repair
 
 
@@ -188,7 +188,7 @@ def _shortlist(state, pool, evidence, settings, stability, *, variant='full', pr
 
 
 class CrishEngine:
-    def __init__(self, runtime, *, objective=hypselex_loss):
+    def __init__(self, runtime, *, objective=default_loss):
         self.runtime = runtime
         self.objective = objective
         self.settings = CrishSettings(**runtime.config['crish'])

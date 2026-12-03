@@ -1,7 +1,7 @@
 """Faithful Euclidean USE rebuild and mass-preserving protected SSE abstention.
 
-Derived from HypCD train_HypSelEx.py (MIT), pinned in audit/baseline_trace.py.
-Move semantics are explicit in presentation/CRISH_GCD.md; this module never reclusters or uses labels
+Source attribution and third-party notices are recorded in NOTICE and LICENSES/.
+Move semantics are described in btl-dl/report/report.tex; this module never reclusters or uses labels
 of D_U. Keep preserves supplied k-means centers, even if not assignment means.
 """
 from dataclasses import replace
@@ -207,9 +207,7 @@ def pseudo_sse_loss(criterion, features: Tensor, state: SupervisionState, batch_
     if criterion.hyper_c == 0:
         distance = -torch.cdist(flat, flat)
     else:
-        # Reuse the original manifold operations; no Poincare reimplementation.
-        from hyptorch.pmath import dist_matrix
-        distance = -dist_matrix(flat, flat, c=criterion.hyper_c)
+        raise ValueError('This release supports the Euclidean SelEx criterion only')
     logits = distance / criterion.temperature
     logits = logits - logits.max(dim=1, keepdim=True)[0].detach()
     offdiag = ~torch.eye(len(flat), dtype=torch.bool, device=flat.device)

@@ -1,0 +1,21 @@
+{
+  "full": {},
+  "no_abstain": {
+    "crish_ablation": {
+      "full": null,
+      "variant": "no_abstain"
+    }
+  },
+  "evidence_only": {
+    "crish_ablation": {
+      "full": null,
+      "variant": "evidence_only"
+    }
+  },
+  "random_proposal": {
+    "crish_ablation": {
+      "full": null,
+      "variant": "random_proposal"
+    }
+  }
+}

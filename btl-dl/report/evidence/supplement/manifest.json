@@ -1,0 +1,35 @@
+{
+  "status": "observed_archive_records",
+  "records": [
+    {
+      "file": "20261115T112441Z-0ec6f014.json",
+      "sha256": "b7f1d7e06cc7a4f6d94cb1960661aea44f41f093951cd7f9f2f9eb31c95fa4d4"
+    },
+    {
+      "file": "20261116T002137Z-056eafad.json",
+      "sha256": "f90ebbc8dc562d190ae26a8f2811418b61d27a13ae9400def8741f3bfa0757c9"
+    },
+    {
+      "file": "20261116T002008Z-ce74b2d9.json",
+      "sha256": "2b95cd2b377c9b44a705ec982b4058b9c438a0ac609e1673fdfd8c8ca940b870"
+    },
+    {
+      "file": "20261121T035635Z-84c5f6df.json",
+      "sha256": "7afee9cade68b5c7efdc93f516072d87409a3875ee333040750ed5c6a29eead7"
+    },
+    {
+      "file": "20261121T050121Z-91680e01.json",
+      "sha256": "46429b15669166497ef0b157a68875195656e8de26af4208cf680821ef2e1415"
+    },
+    {
+      "file": "20261121T050349Z-51943184.json",
+      "sha256": "c5220829797e34ed005d6ec0196a24494aa23b1d3b9d12f26549cad0dc61b29d"
+    },
+    {
+      "file": "20261121T050445Z-ef5d7001.json",
+      "sha256": "6b2f78e374eb06238ed2d374124f9224c6fa78a3131c9831a052256501b612cf"
+    }
+  ],
+  "best_all_uses_evaluation_labels": true,
+  "scope": "Metric/config verification; not an independent audit of training-time label access"
+}

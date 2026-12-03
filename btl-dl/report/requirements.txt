@@ -1,0 +1,3 @@
+# Report generation only; keep the model training environment independent.
+matplotlib==3.7.5
+pypdf==5.9.0

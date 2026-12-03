@@ -14,6 +14,6 @@ class DinoV2ReadinessTests(unittest.TestCase):
             for name in ('cars_train_annos.mat', 'cars_test_annos_withlabels.mat'):
                 (root / 'cars/devkit' / name).touch()
             (root / 'dino_vitb16_pretrain.pth').touch()
-            with patch('gcd_runtime.readiness.verify_upstream', return_value={'sha':'fixture', 'kind':'fixture'}), patch('gcd_runtime.readiness.check_split', return_value={}), patch('gcd_runtime.readiness.paths', return_value=(root,root,root)):
+            with patch('selex_runtime.reference.verify_reference', return_value={'sha':'fixture', 'kind':'fixture'}), patch('gcd_runtime.readiness.check_split', return_value={}), patch('gcd_runtime.readiness.paths', return_value=(root,root,root)):
                 with self.assertRaisesRegex(RuntimeError, 'dinov2_vitb14_reg4_pretrain.pth'):
-                    inspect_inputs({'dino':'v2'})
+                    inspect_inputs({'dino':'v2','baseline_family':'selex'})

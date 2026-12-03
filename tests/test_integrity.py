@@ -6,7 +6,7 @@ from scripts.check_integrity import ROOT, check_split, check_membership
 
 class IntegrityTests(unittest.TestCase):
     def test_official_partition(self):
-        report = check_split(ROOT / 'upstream/HypCD/data/ssb_splits/scars_osr_splits.pkl')
+        report = check_split(ROOT / 'upstream/SelEx/data/ssb_splits/scars_osr_splits.pkl')
         self.assertEqual(report['known_count'] + report['novel_count'], 196)
 
     def test_leakage_and_duplicates(self):

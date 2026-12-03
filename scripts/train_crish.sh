@@ -6,4 +6,4 @@ if [[ ! -x .venv/bin/python ]]; then
   echo 'Missing .venv. On Linux NVIDIA: GCD_PYTHON=python3 bash scripts/bootstrap.sh cuda'
   exit 2
 fi
-exec .venv/bin/python -m gcd_runtime.train_cli "$@"
+exec .venv/bin/python -m selex_runtime.cli "$@"

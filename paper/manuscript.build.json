@@ -1,7 +1,0 @@
-{
-  "tex_sha256": "1c0fc0241f2716725e3be7ec1cf8e70d2762d035fbb7e5f4d65836837ef7eb29",
-  "pdf_sha256": "0275a23c77010e64b61e8b2275fcd353fc5213cf3585a2e0a5f041c90b92519a",
-  "implementation_sha256": "a5ed1ba3a97572e7e4f4216e0830472ae53174f76989b66abf408011e9dfc42f",
-  "compiler": "tectonic 0.15.0Tectonic 0.15.0",
-  "built_utc": "2026-11-10T13:42:24.038115+00:00"
-}

@@ -219,7 +219,7 @@ print('source SelEx head backward; no hyperbolic import')
             for x,y in zip(expected,resumed):
                 self.assertTrue(all(torch.equal(x[k],y[k]) for k in x))
 
-    def test_selex_cli_dry_run_does_not_invoke_hypcd_worker(self):
+    def test_selex_cli_dry_run_uses_euclidean_reference(self):
         result=subprocess.run(['bash','scripts/train_selex.sh','--baseline','--dry-run'],
                               cwd=ROOT,capture_output=True,text=True,timeout=10)
         self.assertEqual(result.returncode,0,result.stderr)

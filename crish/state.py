@@ -19,8 +19,8 @@ class SupervisionState:
     radii: Tuple[Tensor, ...]
     abstained: Tuple[Tensor, ...]
     version: int = 0
-    # Updated SelEx explicitly retains unsupported prototype slots. HypCD
-    # snapshots keep the stricter default; CRiSH Move still requires support.
+    # Updated SelEx retains unsupported prototype slots. Strict snapshots use
+    # the conservative default; Move still requires supported source/target clusters.
     allow_empty_clusters: bool = False
 
     def __post_init__(self):

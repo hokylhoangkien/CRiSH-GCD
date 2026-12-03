@@ -2,7 +2,7 @@
   "kind": "synthetic_cpu_only_not_benchmark",
   "device": "cpu",
   "timeout_per_command_seconds": 60,
-  "upstream_sha": "ffc895b7ff38be8502bb7e3bd851f1d2a55dff73",
+  "upstream_sha": "d8107b5458f3337b2d5342f79345a976037a1265",
   "tests": "tests",
   "dataset": null,
   "pretrained_weights": false,

@@ -1,0 +1,42 @@
+{
+  "dataset_name": "scars",
+  "upstream_sha": "d8107b5458f3337b2d5342f79345a976037a1265",
+  "upstream_kind": "verified_selex_snapshot",
+  "split": {
+    "sha256": "28d471f0fb9e2c773e1255b8b447e542974f6617952203056a0635c638513d39",
+    "known_count": 98,
+    "novel_count": 98,
+    "novel_groups": {
+      "Hard": 7,
+      "Medium": 15,
+      "Easy": 76
+    }
+  },
+  "weight_sha256": "73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71",
+  "annotation_sha256": {
+    "devkit/cars_train_annos.mat": "1c1973dd828a2964060b0bbc0e423466393fe3001a3f8e303f41fbf22067dfb1",
+    "devkit/cars_test_annos_withlabels.mat": "790f75be8ea34eeded134cc559332baf23e30e91367e9ddca97d26ed9b895f05"
+  },
+  "data_counts": {
+    "labeled": 2000,
+    "unlabeled": 6144,
+    "disjoint_test": 8041,
+    "known_classes": 98,
+    "novel_classes": 98
+  },
+  "cuda_verified": true,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.4.1+cu121",
+  "gpu_memory_bytes": 25428426752,
+  "head_dimension": 65536,
+  "real_image_backward": true,
+  "disjoint_selection_probe": {
+    "device": "cuda",
+    "backend": "kmeans_pytorch",
+    "backend_version": "0.3",
+    "backend_git_commit": "f7f36bd1cb4e3a761d73d584866d0a9c6b4d2805",
+    "legacy_cpu_fixture_backend": false,
+    "backend_function_sha256": "57fb7efd87c6d928dc2356fc50aefca3f57d04c2a08e801ed858c96ebd2fc1bb"
+  },
+  "synthetic_probe_not_benchmark": true
+}

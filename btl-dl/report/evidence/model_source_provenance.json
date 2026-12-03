@@ -1,0 +1,9 @@
+{
+  "status": "recorded_source_fingerprints_match",
+  "source_revision": "119d073e57b7d95d443e4dd1be32ae2594d821ba",
+  "verified_files": 58,
+  "archive": "model-source-119d073.tar.gz",
+  "archive_sha256": "1075e4b3226af81bd6c47cbbec405c8e9161dc33f8a4c66c854d460db17d6007",
+  "files": 178,
+  "syntax_and_cli_plan": "passed_without_HypCD_checkout"
+}

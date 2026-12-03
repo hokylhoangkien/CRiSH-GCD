@@ -1,0 +1,6 @@
+.mplcache/
+build/*.aux
+build/*.out
+build/*.xdv
+__pycache__/
+*.synctex.gz

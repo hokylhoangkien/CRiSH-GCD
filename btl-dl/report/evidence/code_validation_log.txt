@@ -1,0 +1,149 @@
+........................                                                 [100%]
+- generated xml file: /Users/phanhoangkien/Projects/CRiSH-GCD/logs/selex-cpu-20261203T104617Z-58dca274/pytest-0.xml -
+24 passed in 1.00s
+..................                                                       [100%]
+- generated xml file: /Users/phanhoangkien/Projects/CRiSH-GCD/logs/selex-cpu-20261203T104617Z-58dca274/pytest-1.xml -
+18 passed in 3.83s
+..................................                                       [100%]
+=============================== warnings summary ===============================
+tests/test_full_crish_method.py: 17 warnings
+  /Users/phanhoangkien/Projects/gcd-final/.venv/lib/python3.9/site-packages/sklearn/cluster/_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+    super()._check_params_vs_input(X, default_n_init=10)
+
+tests/test_full_crish_method.py::test_source_dino_head_executes_population_scoring_without_live_mutation
+  /Users/phanhoangkien/Projects/CRiSH-GCD/upstream/SelEx/models/vision_transformer2.py:45: UserWarning: xFormers is not available (Attention)
+    warnings.warn("xFormers is not available (Attention)")
+
+tests/test_full_crish_method.py::test_source_dino_head_executes_population_scoring_without_live_mutation
+  /Users/phanhoangkien/Projects/gcd-final/.venv/lib/python3.9/site-packages/torch/nn/utils/weight_norm.py:134: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+    WeightNorm.apply(module, name, dim)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/phanhoangkien/Projects/CRiSH-GCD/logs/selex-cpu-20261203T104617Z-58dca274/pytest-2.xml -
+34 passed, 19 warnings in 7.66s
+..............................................                           [100%]
+=============================== warnings summary ===============================
+tests/test_local_adaptive.py: 10 warnings
+  /Users/phanhoangkien/Projects/gcd-final/.venv/lib/python3.9/site-packages/sklearn/cluster/_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+    super()._check_params_vs_input(X, default_n_init=10)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/phanhoangkien/Projects/CRiSH-GCD/logs/selex-cpu-20261203T104617Z-58dca274/pytest-3.xml -
+46 passed, 10 warnings in 13.30s
+.....................................................                    [100%]
+=============================== warnings summary ===============================
+tests/test_online_pair_reliability.py: 6 warnings
+tests/test_paper_ablation.py: 11 warnings
+  /Users/phanhoangkien/Projects/gcd-final/.venv/lib/python3.9/site-packages/sklearn/cluster/_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+    super()._check_params_vs_input(X, default_n_init=10)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/phanhoangkien/Projects/CRiSH-GCD/logs/selex-cpu-20261203T104617Z-58dca274/pytest-4.xml -
+53 passed, 17 warnings in 7.47s
+.......................................                                  [100%]
+=============================== warnings summary ===============================
+tests/test_selex_empty_clusters.py: 14 warnings
+  /Users/phanhoangkien/Projects/gcd-final/.venv/lib/python3.9/site-packages/sklearn/cluster/_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+    super()._check_params_vs_input(X, default_n_init=10)
+
+tests/test_selex_empty_clusters.py::SelExEmptyClusterTests::test_real_pinned_empty_fit_keeps_exact_assignments_and_hidden_label_isolation
+tests/test_selex_empty_clusters.py::SelExEmptyClusterTests::test_real_pinned_empty_fit_keeps_exact_assignments_and_hidden_label_isolation
+tests/test_selex_empty_clusters.py::SelExEmptyClusterTests::test_real_pinned_empty_fit_keeps_exact_assignments_and_hidden_label_isolation
+tests/test_selex_empty_clusters.py::SelExEmptyClusterTests::test_real_pinned_empty_fit_keeps_exact_assignments_and_hidden_label_isolation
+tests/test_selex_empty_clusters.py::SelExEmptyClusterTests::test_real_pinned_empty_fit_keeps_exact_assignments_and_hidden_label_isolation
+  /Users/phanhoangkien/Projects/gcd-final/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_selex_empty_clusters.py::SelExEmptyClusterTests::test_real_pinned_empty_fit_keeps_exact_assignments_and_hidden_label_isolation
+tests/test_selex_empty_clusters.py::SelExEmptyClusterTests::test_real_pinned_empty_fit_keeps_exact_assignments_and_hidden_label_isolation
+tests/test_selex_empty_clusters.py::SelExEmptyClusterTests::test_real_pinned_empty_fit_keeps_exact_assignments_and_hidden_label_isolation
+tests/test_selex_empty_clusters.py::SelExEmptyClusterTests::test_real_pinned_empty_fit_keeps_exact_assignments_and_hidden_label_isolation
+tests/test_selex_empty_clusters.py::SelExEmptyClusterTests::test_real_pinned_empty_fit_keeps_exact_assignments_and_hidden_label_isolation
+  /Users/phanhoangkien/Projects/gcd-final/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:92: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/phanhoangkien/Projects/CRiSH-GCD/logs/selex-cpu-20261203T104617Z-58dca274/pytest-5.xml -
+39 passed, 24 warnings in 29.14s
+.........................                                                [100%]
+=============================== warnings summary ===============================
+tests/test_selex_runtime.py: 20 warnings
+tests/test_selex_selection.py: 4 warnings
+  /Users/phanhoangkien/Projects/gcd-final/.venv/lib/python3.9/site-packages/sklearn/cluster/_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+    super()._check_params_vs_input(X, default_n_init=10)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/phanhoangkien/Projects/CRiSH-GCD/logs/selex-cpu-20261203T104617Z-58dca274/pytest-6.xml -
+25 passed, 24 warnings in 17.79s
+{
+  "dataset_name": "scars",
+  "split": {
+    "sha256": "28d471f0fb9e2c773e1255b8b447e542974f6617952203056a0635c638513d39",
+    "known_count": 98,
+    "novel_count": 98,
+    "novel_groups": {
+      "Hard": 7,
+      "Medium": 15,
+      "Easy": 76
+    }
+  },
+  "image_integrity": "not_checked_no_manifest"
+}
+{
+  "dataset_name": "cub",
+  "split": {
+    "sha256": "48bdcaa05603d932037738d3df776ab500945e9b7aeff85f4668305bf71bd1e7",
+    "known_count": 100,
+    "novel_count": 100,
+    "novel_groups": {
+      "Easy": 32,
+      "Medium": 34,
+      "Hard": 34
+    }
+  },
+  "image_integrity": "not_checked_no_manifest"
+}
+{
+  "dataset_name": "aircraft",
+  "split": {
+    "sha256": "2a2481307cec7821721d6a73c1a3ca77db7e657649e043d1a83aa7dd81a5a194",
+    "known_count": 50,
+    "novel_count": 50,
+    "novel_groups": {
+      "Hard": 13,
+      "Medium": 17,
+      "Easy": 20
+    }
+  },
+  "image_integrity": "not_checked_no_manifest"
+}
+{
+  "status": "passed",
+  "reference": {
+    "sha": "d8107b5458f3337b2d5342f79345a976037a1265",
+    "kind": "verified_selex_snapshot"
+  },
+  "profiles": {
+    "scars": {
+      "essential_settings_match": true,
+      "epochs": 200
+    },
+    "cub": {
+      "essential_settings_match": true,
+      "epochs": 200
+    },
+    "aircraft": {
+      "essential_settings_match": true,
+      "epochs": 200
+    },
+    "cifar100": {
+      "essential_settings_match": true,
+      "epochs": 200
+    },
+    "herbarium_19": {
+      "essential_settings_match": true,
+      "epochs": 200
+    }
+  },
+  "benchmark_performance_verified": false
+}

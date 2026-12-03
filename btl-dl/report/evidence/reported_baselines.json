@@ -1,0 +1,122 @@
+[
+  {
+    "label": "GCD$^*$~\\cite{gcd}",
+    "values": [
+      71.9,
+      71.2,
+      72.3,
+      65.7,
+      67.8,
+      64.7,
+      55.4,
+      47.9,
+      59.2
+    ],
+    "status": "source_reported_not_reproduced",
+    "source": "SelEx paper Table 1 (rows marked *) or pinned corrected SelEx README (50 epochs, three seeds)",
+    "primary_urls": [
+      "https://arxiv.org/html/2408.14371v2",
+      "https://github.com/SarahRastegar/SelEx/tree/d8107b5458f3337b2d5342f79345a976037a1265"
+    ],
+    "dataset_order": [
+      "cub",
+      "scars",
+      "aircraft"
+    ],
+    "metric_order": [
+      "All",
+      "Old",
+      "New"
+    ]
+  },
+  {
+    "label": "SimGCD$^*$~\\cite{simgcd}",
+    "values": [
+      71.5,
+      78.1,
+      68.3,
+      71.5,
+      81.9,
+      66.6,
+      63.9,
+      69.9,
+      60.9
+    ],
+    "status": "source_reported_not_reproduced",
+    "source": "SelEx paper Table 1 (rows marked *) or pinned corrected SelEx README (50 epochs, three seeds)",
+    "primary_urls": [
+      "https://arxiv.org/html/2408.14371v2",
+      "https://github.com/SarahRastegar/SelEx/tree/d8107b5458f3337b2d5342f79345a976037a1265"
+    ],
+    "dataset_order": [
+      "cub",
+      "scars",
+      "aircraft"
+    ],
+    "metric_order": [
+      "All",
+      "Old",
+      "New"
+    ]
+  },
+  {
+    "label": "$\\mu$GCD$^*$~\\cite{mugcd}",
+    "values": [
+      74.0,
+      75.9,
+      73.1,
+      76.1,
+      91.0,
+      68.9,
+      66.3,
+      68.7,
+      65.1
+    ],
+    "status": "source_reported_not_reproduced",
+    "source": "SelEx paper Table 1 (rows marked *) or pinned corrected SelEx README (50 epochs, three seeds)",
+    "primary_urls": [
+      "https://arxiv.org/html/2408.14371v2",
+      "https://github.com/SarahRastegar/SelEx/tree/d8107b5458f3337b2d5342f79345a976037a1265"
+    ],
+    "dataset_order": [
+      "cub",
+      "scars",
+      "aircraft"
+    ],
+    "metric_order": [
+      "All",
+      "Old",
+      "New"
+    ]
+  },
+  {
+    "label": "SelEx corrected~\\cite{selexcode}",
+    "values": [
+      83.5,
+      85.6,
+      82.5,
+      79.1,
+      93.4,
+      72.2,
+      77.2,
+      82.5,
+      74.6
+    ],
+    "status": "source_reported_not_reproduced",
+    "source": "SelEx paper Table 1 (rows marked *) or pinned corrected SelEx README (50 epochs, three seeds)",
+    "primary_urls": [
+      "https://arxiv.org/html/2408.14371v2",
+      "https://github.com/SarahRastegar/SelEx/tree/d8107b5458f3337b2d5342f79345a976037a1265"
+    ],
+    "dataset_order": [
+      "cub",
+      "scars",
+      "aircraft"
+    ],
+    "metric_order": [
+      "All",
+      "Old",
+      "New"
+    ]
+  }
+]

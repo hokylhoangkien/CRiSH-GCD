@@ -106,7 +106,7 @@ def main():
     parser.add_argument('--dataset', default='scars', choices=tuple(DATASETS))
     args = parser.parse_args()
     filename = dataset_spec(args.dataset).split_file
-    path = ROOT / 'upstream/HypCD/data/ssb_splits' / filename if filename else None
+    path = ROOT / 'upstream/SelEx/data/ssb_splits' / filename if filename else None
     report = {'dataset_name': args.dataset, 'split': check_split(path, args.dataset), 'image_integrity': 'not_checked_no_manifest'}
     if args.manifest:
         if args.dataset == 'cifar100':

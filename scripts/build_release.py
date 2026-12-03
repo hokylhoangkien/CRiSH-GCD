@@ -1,85 +1,64 @@
-"""Package reproducible CRiSH/B0 source, research notes and manuscript source."""
+"""Build the portable, SelEx-only coursework source archive with file hashes."""
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime,timezone
 import io
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tarfile
 import uuid
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from gcd_runtime.config import ROOT, UPSTREAM_SHA
-from gcd_runtime.readiness import verify_upstream, sha256
-
-# Exact extensions prevent caches, temporary reports or artifacts leaking in.
-SOURCE_DIRS = {
-    'gcd_runtime': {'.py'}, 'crish': {'.py'}, 'audit': {'.py'}, 'selex_runtime': {'.py'},
-    'scripts': {'.py', '.sh'}, 'tests': {'.py'}, 'configs': {'.json'},
-    'environments': {'.txt'}, 'LICENSES': {'.txt'},
-    'reports': {'.md'}, 'paper': {'.tex', '.bib', '.pdf', '.json'},
-}
-ROOT_FILES = ('AGENTS.md', 'README.md', 'NOTICE', '.gitignore', '.gitattributes', '.gitmodules')
-RECEIPTS = ('results/local_validation.json',)
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from gcd_runtime.readiness import sha256
+from selex_runtime.reference import verify_reference,SOURCE_ROOT
 
 
 def release_files():
-    files = [ROOT/name for name in ROOT_FILES]
-    for directory, extensions in SOURCE_DIRS.items():
-        files.extend(p for p in (ROOT/directory).rglob('*')
-                     if p.is_file() and p.suffix in extensions and '__pycache__' not in p.parts)
-    files.extend(ROOT/name for name in RECEIPTS if (ROOT/name).is_file())
+    files=[ROOT/n for n in ('README.md','NOTICE','.gitignore','.gitattributes') if (ROOT/n).is_file()]
+    extensions={'gcd_runtime':{'.py'},'selex_runtime':{'.py'},'crish':{'.py'},'scripts':{'.py','.sh'},
+                'tests':{'.py'},'configs':{'.json'},'environments':{'.txt'},'LICENSES':{'.txt'}}
+    for folder,allowed in extensions.items():
+        files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in allowed and '__pycache__' not in p.parts)
+    reference=json.loads((ROOT/'upstream/SelEx.SNAPSHOT.json').read_text())
+    files.extend(SOURCE_ROOT/n for n in reference['files'])
+    files.append(ROOT/'upstream/SelEx.SNAPSHOT.json')
+    for p in (ROOT/'btl-dl/report').rglob('*'):
+        relative=p.relative_to(ROOT/'btl-dl/report')
+        if (p.is_file() and not any(part.startswith('.') or part=='__pycache__' for part in relative.parts)
+                and relative.parts[0]!='build' and p.suffix in ('.py','.tex','.cls','.bst','.json','.csv','.jsonl','.txt','.md','.pdf')):
+            files.append(p)
+    files.append(ROOT/'btl-dl/description.md')
+    files.append(ROOT/'checkpoints/README.md')
+    if (ROOT/'btl-dl/report/report-source.zip').is_file():files.append(ROOT/'btl-dl/report/report-source.zip')
+    for name in ('results/coursework_validation.json','results/portable_validation.json','results/shared_checkpoint.json'):
+        if (ROOT/name).is_file():files.append(ROOT/name)
     return sorted(set(files))
 
 
 def build(output):
-    provenance = verify_upstream()
-    files = release_files()
-    upstream = ROOT/'upstream/HypCD'
-    if provenance['kind'] == 'git_submodule':
-        tracked = subprocess.check_output(['git', '-C', str(upstream), 'ls-files', '-z'], timeout=10).decode().split('\0')
-    else:
-        tracked = list(json.loads((ROOT/'upstream/HypCD.SNAPSHOT.json').read_text())['files'])
-    upstream_files = [upstream/p for p in tracked if p]
-    from selex_runtime.reference import verify_reference, SOURCE_ROOT
-    verify_reference()
-    selex_manifest = ROOT/'upstream/SelEx.SNAPSHOT.json'
-    selex_files = [SOURCE_ROOT/name for name in json.loads(selex_manifest.read_text())['files']]
-    files += selex_files+[selex_manifest]
-    files = sorted(set(files+upstream_files))
-    release_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:8]
-    prefix = 'crish-gcd-v2.1-clean-'+release_id
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
-    destination = output/(prefix+'.tar.gz')
-    snapshot = dict(commit=UPSTREAM_SHA, files={str(p.relative_to(upstream)): sha256(p) for p in upstream_files})
-    manifest = dict(release_id=release_id, upstream_sha=UPSTREAM_SHA,
-                    selex_upstream_sha=json.loads(selex_manifest.read_text())['commit'],
-                    baseline_families=['hypselex', 'selex'],
-                    methods=['crish', 'baseline'], cuda_verified=False, benchmark_status='not_run',
-                    entrypoint='bash scripts/train_selex.sh', default_profile='selex_200',
-                    default_config='configs/selex_scars_crish_200.json',
-                    datasets=['scars', 'cub', 'aircraft'], optional_datasets=['cifar100', 'herbarium_19'],
-                    historical_entrypoint='bash scripts/train_crish.sh',
-                    files={str(p.relative_to(ROOT)): sha256(p) for p in files})
-    with tarfile.open(destination, 'x:gz') as archive:
-        for path in files:
-            if path.is_symlink():
-                raise ValueError(f'Release must not include symlinks: {path}')
-            archive.add(path, arcname=prefix+'/'+str(path.relative_to(ROOT)), recursive=False)
-        for name, data in [('upstream/HypCD.SNAPSHOT.json', snapshot), ('release_manifest.json', manifest)]:
-            payload = json.dumps(data, indent=2).encode()
-            info = tarfile.TarInfo(prefix+'/'+name)
-            info.size = len(payload)
-            archive.addfile(info, io.BytesIO(payload))
-    digest = sha256(destination)
+    reference=verify_reference();files=release_files()
+    release_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:8]
+    prefix='crish-gcd-coursework-'+release_id
+    output=Path(output);output.mkdir(parents=True,exist_ok=True)
+    destination=output/(prefix+'.tar.gz')
+    manifest=dict(release_id=release_id,reference=reference,baseline_families=['selex'],methods=['crish','baseline'],
+        entrypoint='bash scripts/train_selex.sh',datasets=['scars','cub','aircraft'],
+        optional_datasets=['cifar100','herbarium_19'],cuda_verified=False,
+        hardware_validation='See run evidence and local CPU receipts; no new CUDA training performed',
+        files={str(p.relative_to(ROOT)):sha256(p) for p in files})
+    with tarfile.open(destination,'x:gz') as archive:
+        for p in files:
+            if p.is_symlink():raise ValueError('Symlink outside release contract')
+            if p.suffix in ('.pt','.pth','.ckpt') or 'HypCD' in p.parts:raise ValueError('Unexpected model/HypCD payload')
+            archive.add(p,arcname=prefix+'/'+str(p.relative_to(ROOT)),recursive=False)
+        payload=(json.dumps(manifest,indent=2)+'\n').encode();info=tarfile.TarInfo(prefix+'/release_manifest.json');info.size=len(payload)
+        archive.addfile(info,io.BytesIO(payload))
+    digest=sha256(destination)
     destination.with_suffix(destination.suffix+'.sha256').write_text(digest+'  '+destination.name+'\n')
-    print(json.dumps(dict(archive=str(destination), sha256=digest, release_id=release_id), indent=2))
+    print(json.dumps(dict(archive=str(destination),sha256=digest,release_id=release_id)))
     return destination
 
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT/'dist')
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,default=ROOT/'dist')
     build(parser.parse_args().output)

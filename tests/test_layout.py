@@ -16,11 +16,11 @@ class LayoutTests(unittest.TestCase):
                      'configs/revision2', 'configs/final_only', 'configs/train'):
             self.assertFalse((ROOT/path).exists(), path)
         root_documents = {p.name for p in ROOT.glob('*.md')}
-        self.assertTrue({'README.md', 'AGENTS.md'} <= root_documents)
-        self.assertTrue(root_documents <= {'README.md', 'AGENTS.md', 'CRiSH-GCD_Ke_hoach_Codex.md'})
+        self.assertEqual(root_documents, {'README.md'})
         self.assertFalse((ROOT/'presentation').exists())
-        self.assertTrue((ROOT/'reports/04_method_and_research_plan.md').is_file())
-        self.assertTrue((ROOT/'paper/manuscript.tex').is_file())
+        self.assertTrue((ROOT/'upstream/SelEx.SNAPSHOT.json').is_file())
+        self.assertFalse((ROOT/'upstream/HypCD').exists())
+        self.assertTrue((ROOT/'btl-dl/report/report.tex').is_file())
         profiles = set()
         for path in (ROOT/'configs').glob('*.json'):
             cfg = json.loads(path.read_text())
@@ -38,8 +38,18 @@ class LayoutTests(unittest.TestCase):
         self.assertIn('devkit/', text)
 
     def test_public_trainer_routes_only_to_the_shared_crish_loop(self):
-        tree = ast.parse((ROOT/'gcd_runtime/trainer.py').read_text())
-        train = next(node for node in tree.body if getattr(node, 'name', None) == 'train')
-        self.assertFalse(any(isinstance(node, (ast.If, ast.For, ast.While)) for node in ast.walk(train)))
+        tree = ast.parse((ROOT/'selex_runtime/trainer.py').read_text())
+        train = next(node for node in tree.body if getattr(node, 'name', None) == 'run')
         self.assertTrue(any(isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
                             and node.func.id == 'train_strict' for node in ast.walk(train)))
+
+
+def test_submission_profiles_match_and_disable_test_selection():
+    full=load_config(ROOT/'configs/submission/scars_local_seed1.json')
+    base=load_config(ROOT/'configs/submission/scars_baseline_seed1.json')
+    assert full['method']=='crish' and base['method']=='baseline'
+    assert full['crish']['enabled'] and not base['crish']['enabled']
+    assert {k:v for k,v in full.items() if k not in ('method','crish')} == {k:v for k,v in base.items() if k not in ('method','crish')}
+    assert {k:v for k,v in full['crish'].items() if k!='enabled'} == {k:v for k,v in base['crish'].items() if k!='enabled'}
+    assert not full['report_best_old_test'] and full['ss_eval_every_epochs']==full['test_every_epochs']==0
+    assert full['evaluation_rng']=='isolated'

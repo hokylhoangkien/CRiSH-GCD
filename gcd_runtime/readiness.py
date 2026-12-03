@@ -1,7 +1,7 @@
 """Fail-fast checks for remote baseline inputs; no training."""
 import hashlib
 import subprocess
-from .config import ROOT, UPSTREAM_SHA, paths
+from .config import ROOT, paths
 from .datasets import dataset_spec, image_paths, raw_targets, whole_training_dataset
 from scripts.check_integrity import check_split, check_membership
 
@@ -15,51 +15,19 @@ def sha256(path):
 
 
 def verify_upstream():
-    """Verify either a Git submodule or the hash manifest in a portable release."""
-    import json
-    upstream = ROOT / 'upstream/HypCD'
-    if (upstream / '.git').exists():
-        sha = subprocess.check_output(['git', '-C', str(upstream), 'rev-parse', 'HEAD'], text=True, timeout=10).strip()
-        # Enumerate files (not collapsed directories) and use NUL separators so
-        # spaces/quoting cannot hide an unexpected source modification.
-        dirty = subprocess.check_output(['git', '-C', str(upstream), 'status',
-            '--porcelain', '-z', '--untracked-files=all'], text=True, timeout=10)
-        unexpected = []
-        from pathlib import PurePosixPath
-        for entry in dirty.split('\0'):
-            if not entry:
-                continue
-            relative = PurePosixPath(entry[3:])
-            generated = (entry.startswith('?? ') and '__pycache__' in relative.parts
-                         and relative.suffix in ('.pyc', '.pyo')
-                         and not (upstream/relative).is_symlink())
-            if not generated:
-                unexpected.append(entry)
-        if sha != UPSTREAM_SHA or unexpected:
-            raise RuntimeError('Upstream must match the pinned, clean commit; '
-                               f'HEAD={sha}; unexpected changes={unexpected!r}')
-        return {'sha': sha, 'kind': 'git_submodule'}
-    manifest = ROOT / 'upstream/HypCD.SNAPSHOT.json'
-    if not manifest.is_file():
-        raise RuntimeError('Missing upstream Git checkout or verified release snapshot')
-    snapshot = json.loads(manifest.read_text())
-    if snapshot['commit'] != UPSTREAM_SHA:
-        raise RuntimeError('Release upstream commit differs from pin')
-    for relative, digest in snapshot['files'].items():
-        path = (upstream / relative).resolve()
-        if not path.is_relative_to(upstream.resolve()) or not path.is_file() or sha256(path) != digest:
-            raise RuntimeError(f'Upstream snapshot mismatch: {relative}')
-    return {'sha': snapshot['commit'], 'kind': 'verified_release_snapshot'}
+    """Verify the vendored SelEx reference used by this release."""
+    from selex_runtime.reference import verify_reference
+    return verify_reference()
 
 
 def inspect_inputs(cfg=None):
-    upstream = ROOT / 'upstream/HypCD'
-    is_selex = (cfg or {}).get('baseline_family') == 'selex'
+    upstream = ROOT / 'upstream/SelEx'
+    is_selex = (cfg or {}).get('baseline_family', 'selex') == 'selex'
     if is_selex:
         from selex_runtime.reference import verify_reference, SOURCE_ROOT
         provenance, upstream = verify_reference(), SOURCE_ROOT
     else:
-        provenance = verify_upstream()
+        raise ValueError('Historical Hyp-SelEx is retired; select baseline_family=selex')
     sha = provenance['sha']
     name = (cfg or {}).get('dataset_name', 'scars')
     spec = dataset_spec(name)
@@ -79,9 +47,6 @@ def inspect_inputs(cfg=None):
     result = dict(dataset_name=name, upstream_sha=sha, upstream_kind=provenance['kind'], split=split,
                   weight_sha256=sha256(weight),
                   annotation_sha256={str(p.relative_to(root)): sha256(p) for p in annotations})
-    if cfg and 'method' in cfg and not is_selex:
-        from audit.protocol import compare_worker
-        result['reference_protocol'] = compare_worker(cfg, smoke=bool(cfg.get('max_steps_per_epoch')))
     return result
 
 

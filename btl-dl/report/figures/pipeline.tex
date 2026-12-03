@@ -1,0 +1,73 @@
+% CRiSH supervision-correction pipeline.
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >={Stealth[length=2.2mm]},
+  stage/.style={draw=#1, line width=0.9pt, rounded corners=3pt, fill=#1!5,
+                minimum width=5.6cm, minimum height=4.75cm, inner sep=0pt},
+  head/.style={fill=#1, text=white, font=\sffamily\scriptsize\bfseries,
+               rounded corners=2pt, minimum width=5.4cm, minimum height=0.85cm,
+               align=center, inner sep=1pt},
+  body/.style={text width=5.05cm, align=left, inner sep=0pt},
+  role/.style={draw=#1!70, dashed, rounded corners=2pt, fill=white,
+               text width=5.0cm, align=left, inner sep=3pt, font=\sffamily\scriptsize\itshape},
+  tag/.style={draw=#1, fill=#1!15, rounded corners=2pt, minimum width=1.1cm,
+              minimum height=0.48cm, align=center, inner sep=1pt, font=\sffamily\tiny\bfseries},
+  flow/.style={->, line width=1.1pt, draw=black!70},
+]
+% ---- stage frames
+\node[stage=stA] (S1) at (0,0) {};
+\node[stage=stB, right=0.8cm of S1] (S2) {};
+\node[stage=stC, below=0.85cm of S2] (S3) {};
+\node[stage=stD, left=0.8cm of S3] (S4) {};
+% ---- headers
+\node[head=stA, below=0.08cm of S1.north] (H1) {\textcircled{\raisebox{-0.2pt}{1}}\; Hierarchical\\Partition Stack $\mathcal H$};
+\node[head=stB, below=0.08cm of S2.north] (H2) {\textcircled{\raisebox{-0.2pt}{2}}\; Cross-View Reciprocal\\Evidence \& Shortlisting};
+\node[head=stC, below=0.08cm of S3.north] (H3) {\textcircled{\raisebox{-0.2pt}{3}}\; Discrete Structural\\Interventions};
+\node[head=stD, below=0.08cm of S4.north] (H4) {\textcircled{\raisebox{-0.2pt}{4}}\; One-Step Counterfactual\\\& Two-Fold Verification};
+% ---- stage 1 body
+\node[body, below=0.12cm of H1] (B1) {%
+$\bullet$ Semi-sup.\ $k$-means: level-0 labels $c_i^{(0)}$, $K$ prototypes, legal anchors from $\Dl$\\[1pt]
+$\bullet$ Coarse levels $\ell$: grouped prototypes $\mu^{(\ell)}$, radii $R^{(\ell)}$\\[1pt]
+$\bullet$ Active levels $L_e$};
+\node[role=stA, anchor=south] at ($(S1.south)+(0,0.12)$) {Role: defines contrastive positives, prototypes and USE targets of SelEx at every level.};
+% ---- stage 2 body
+\node[body, below=0.12cm of H2] (B2) {%
+$\bullet$ Bounded cache $\mathcal I_E$; $T$ two-view augmentation trials\\[1pt]
+$\bullet$ Reciprocal persistence $r_{ij}\in[0,1]$\\[1pt]
+$\bullet$ Boundary priority $D_{i\ell}$ $\rightarrow$ shortlist of (image, level) pairs};
+\node[role=stB, anchor=south] at ($(S2.south)+(0,0.12)$) {Role: localizes uncertain sample--cluster boundaries. Proposes where to act; never commits.};
+% ---- stage 3 body
+\node[body, below=0.12cm of H3] (B3) {%
+Candidate $a$ edits one unlabeled image at one active level:};
+\node[tag=stC, below=0.18cm of B3.south west, anchor=north west, xshift=0.02cm] (T1) {Keep};
+\node[tag=stC, right=0.12cm of T1] (T2) {Abstain};
+\node[tag=stC, right=0.12cm of T2] (T3) {Move};
+\node[body, below=0.14cm of T1.south west, anchor=north west, xshift=-0.02cm] (B3b) {%
+$\bullet$ Abstain: drop cross-ID positives, keep $|P_a^{(\ell)}|$\\[1pt]
+$\bullet$ Move: reassign; rebuild $\mu$, $R$};
+\node[role=stC, anchor=south] at ($(S3.south)+(0,0.12)$) {Role: exact loss-level edits of $\mathcal H$; instance and labeled relations are protected.};
+% ---- stage 4 body
+\node[body, below=0.12cm of H4] (B4) {%
+$\bullet$ Clone $g_\phi$ with SGD state $\Omega$: $\phi'_0,\ \phi'_a$\\[1pt]
+$\bullet$ Gain $G_d(a){>}\delta$, guard $\Delta K_d(a){\le}\epsilon_K$ on $Q^d$};
+\node[tag=stD, below=0.16cm of B4.south west, anchor=north west, xshift=0.02cm, minimum width=0.62cm] (Q1) {$Q^d$};
+\node[tag=stD, right=0.32cm of Q1, minimum width=0.62cm] (Q2) {$a^\star$};
+\node[tag=stD, right=0.32cm of Q2, minimum width=0.62cm] (Q3) {$Q^c$};
+\draw[->, draw=stD, line width=0.7pt] (Q1) -- (Q2);
+\draw[->, draw=stD, line width=0.7pt] (Q2) -- (Q3);
+\node[role=stD, anchor=south] at ($(S4.south)+(0,0.12)$) {Role: commits an edit only if it improves label-safe discovery while passing known-loss probe guards.};
+% ---- arrows between stages
+\draw[flow] (S1.east) -- node[above, font=\sffamily\tiny, align=center]{$c^{(\ell)}\!,\mu,R$} (S2.west);
+\draw[flow] (S2.south) -- node[right, font=\sffamily\tiny]{boundaries} (S3.north);
+\draw[flow] (S3.west) -- node[above, font=\sffamily\tiny]{$\mathcal H_a$} (S4.east);
+% ---- training band
+\node[draw=stTrain, line width=0.9pt, rounded corners=3pt, fill=black!4,
+      minimum height=0.95cm, text width=11.4cm, align=flush center, font=\sffamily\scriptsize,
+      below=0.75cm of $(S3.south)!0.5!(S4.south)$] (TR)
+ {\textbf{SelEx training on the revised supervision}\\[2pt]
+  $\Lcal=(1-\beta)\Lcal_{\mathrm U}+\tfrac{\beta}{2}\big(\Lcal_{\mathrm K}+\sum_{\ell}2^{-(\ell+1)}\Lcal_{\mathrm P}^{(\ell)}\big)$;
+  \ SGD on $f_\theta$ and $g_\phi$};
+\draw[flow, draw=stD] (S4.south) -- ++(0,-0.35) -| (TR.north);
+\draw[flow, draw=stA] (TR.west) -- ++(-0.8,0) |- (S1.west);
+\node[font=\sffamily\tiny, text=black!70, below=0.06cm of TR] {refresh at epochs $e \ge W$ with $(e - W) \bmod R = 0$; the live network is never modified by counterfactual steps};
+\end{tikzpicture}
