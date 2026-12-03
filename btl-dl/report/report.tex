@@ -5,7 +5,9 @@
 \usepackage{newtxtext}
 \usepackage[varvw]{newtxmath}
 \usepackage{amsmath}
-\usepackage{graphicx}
+\usepackage{graphicx,pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
 \usepackage{booktabs,tabularx,array}
 \usepackage{xurl}
 \emergencystretch=3em
@@ -492,21 +494,24 @@ they are not mixed into the All-based comparison. This is not an independent
 held-out-test assessment.
 
 \subsection{Ablations and Component Combinations}
-Table~\ref{tab:ablation} presents the component combinations. E denotes proposal ordering: P uses reciprocal cross-view
-priority and S shuffles the measured, supported boundary pool. A and M
+Table~\ref{tab:ablation} presents the component combinations on Stanford
+Cars. In column E, \cmark{} denotes reciprocal cross-view proposal priority,
+R denotes randomized ordering of the measured, supported boundary pool, and
+\xmark{} denotes no CRiSH proposal mechanism. A and M
 indicate Abstain and Move; CF denotes one-step scoring and C fresh
 confirmation. All variants preserve legal labels and structural safeguards.
-Without Abstain restricts the action set to Keep/Move. Evidence-only bypasses
+Without Abstain restricts the action set to Keep/Move. Evidence-Only bypasses
 both CF and confirmation, so it cannot isolate confirmation alone. Random
-priority retains evidence-based Move eligibility; it is not a complete
+Proposal retains evidence-based Move eligibility; it is not a complete
 no-evidence control. No independent no-Move or no-confirmation measurement
 is supplied.
 
 \begin{table}[tb]
-\caption{Cars component summaries (\%, seed 1). Best and second distinct
-values are marked per metric. Full and newer controls share recorded
-configuration settings apart from policy flags but differ in source
-fingerprints; these are preliminary observations, not replicated causal effects.}
+\caption{Stanford Cars component summaries (\%). \cmark/\xmark: enabled/disabled;
+R: randomized proposal ordering. The corrected SelEx row is source-reported,
+not the group's separate baseline run in Table~\ref{tab:cars-baseline}.
+CRiSH variants use seed 1; full and newer controls differ in source
+fingerprints. Bold and underline mark the highest and second distinct values.}
 \label{tab:ablation}\centering
 \reporttable{ablation.tex}
 \end{table}
@@ -520,7 +525,7 @@ observed difference is consistent with this motivation, but one run and
 source changes do not establish a causal effect.
 
 \paragraph{Verification and proposal ordering.}
-Evidence-only and random priority attain higher All and New than full,
+Evidence-Only and Random Proposal attain higher All and New than full,
 while full has the highest summary Old. This exposes a known/novel
 operating-point trade-off rather than uniform benefit from every component.
 The known guard constrains sampled probe losses, not global accuracy after
@@ -537,7 +542,7 @@ The completion check and policy curves in the appendix expose late
 performance degradation; they are retained alongside the main summaries.
 
 \begin{table}[tb]
-\caption{CUB per-seed summary results and descriptive variability (\%).
+\caption{CUB-200-2011 per-seed summary results and descriptive variability (\%).
 Two seeds are insufficient for a stable uncertainty estimate; no paired
 baseline is available.}
 \label{tab:seeds}\centering\reporttable{cub_summary.tex}
@@ -748,21 +753,26 @@ isolated component effects.
 At training completion, full CRiSH is lower than each available Cars control
 on all three metrics (Table~\ref{tab:completion}). Its higher known-class
 summary score therefore does not guarantee better long-term retention.
+These rows are regenerated from the \texttt{fixed\_final} records in
+\path{evidence/supplement/endpoints.csv}; every source record identifies
+its run and archive hash. No result from CUB-200-2011, FGVC-Aircraft or the
+separate population-policy model enters this table.
 Figure~\ref{fig:curves} retains the unsmoothed trajectories; the six missing
 early full-run observations are not imputed. A matched no-repair trajectory
 is needed to separate controller effects from the schedule and other sources
 of instability.
 
 \begin{table}[tb]
-\caption{Cars at training completion (\%). Bold and underline mark the
-highest and second distinct values within each column. Source and replication
-limitations also apply to these measurements.}
+\caption{Stanford Cars training-completion diagnostic (\%). These are the last
+recorded SS evaluations, not the main SS summary values in
+Table~\ref{tab:ablation}. Bold and underline mark the highest and second
+distinct values. Source and replication limitations also apply.}
 \label{tab:completion}\centering\reporttable{completion_cars.tex}
 \end{table}
 
 \begin{figure}[p]
 \centering\includegraphics[width=\textwidth]{figures/cars_ablation_curves.pdf}
-\caption{Cars learning curves under the four policies. All use SS-v2.
+\caption{Stanford Cars learning curves under the four policies. All use SS-v2.
 The trajectories are unsmoothed and missing observations remain absent.}
 \label{fig:curves}
 \end{figure}

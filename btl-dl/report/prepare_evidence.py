@@ -89,6 +89,8 @@ def table(filename, header, rows, columns):
     # The manuscript supplies captions and float placement; this file supplies data.
     text = '\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}' + columns + '@{}}\\toprule\n'
     text += header + r' \\ \midrule' + '\n'
+    display={'Cars':'Stanford Cars','CUB':'CUB-200-2011','Aircraft':'FGVC-Aircraft'}
+    rows=[[display.get(row[0],row[0]),*row[1:]] for row in rows]
     text += '\n'.join(' & '.join(map(str, row)) + r' \\' for row in rows)
     text += '\n\\bottomrule\\end{tabular*}\n'
     (HERE / 'generated' / filename).write_text(text)
