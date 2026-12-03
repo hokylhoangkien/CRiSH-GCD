@@ -454,8 +454,8 @@ macro-F1 requires saved image-level predictions rather than aggregate logs.
 Summary tables use maximum recorded All, with Old/New from the same evaluation; this uses evaluation
 labels and is not an untouched-test estimate. CUB averages two runs, while
 Cars and Aircraft have one. Complete histories, per-seed values and a
-training-completion check are preserved in Appendix~\ref{app:reproduce} and
-machine-readable evidence. Table~\ref{tab:cars-baseline} adds a group-run
+training-completion check are preserved in the repository's machine-readable
+evidence. Table~\ref{tab:cars-baseline} adds a group-run
 SelEx control on Cars, reported under the same experimental conditions as
 CRiSH. Its summary values are available, but the original log, configuration,
 seed and source revision have not yet been archived for verification. The
@@ -508,13 +508,11 @@ higher and second value per column.}
 \label{tab:cars-baseline}\centering\reporttable{cars_baseline.tex}
 \end{table}
 
-These values provide a direct group-run reference beyond the published
-SelEx averages. They remain descriptive: the baseline's original artifacts
-are needed to verify the split, initialization, schedule and metric settings,
-and repeated paired runs are needed to assess variability. The additional
-Old- and New-based SelEx summaries are preserved in the evidence record;
-they are not mixed into the All-based comparison. This is not an independent
-held-out-test assessment.
+The baseline provides a group-run reference beyond published SelEx averages.
+Its original artifacts and repeated paired runs are needed to verify
+comparability and variability. Additional Old- and New-based summaries are
+archived separately; this comparison is not an independent held-out-test
+assessment.
 
 \FloatBarrier
 \subsection{Ablations and Component Combinations}
@@ -562,8 +560,8 @@ The two CUB summaries are retained in Table~\ref{tab:seeds}; standard
 deviations use the sample denominator $n-1$. Their source revisions differ,
 so the estimate is descriptive, not evidence of robustness or statistical
 significance. Cars/Aircraft lack repeated full runs in this evidence set.
-The completion check and policy curves in the appendix expose late
-performance degradation; they are retained alongside the main summaries.
+The archived trajectories also reveal late performance degradation,
+discussed in the limitations below.
 
 \begin{table}[!htbp]
 \caption{CUB-200-2011 per-seed summary results and descriptive variability (\%).
@@ -597,27 +595,28 @@ exceed the logged intervals, especially for resumed jobs.
 
 \FloatBarrier
 \section{Limitations}
-The group-run Cars baseline supplies a direct SelEx reference, but its
-original log and configuration are not yet available for checking all
-comparison conditions. Repeated paired seeds and a fixed validation protocol
-remain necessary. The available policy observations do not isolate every component. A one-step
-projector effect may disagree with long-term backbone learning; known-class
-probes can favor their sampled categories, and reciprocal agreement can be
-consistently wrong. Novel category count is supplied rather than estimated.
+The group-run Stanford Cars baseline provides a direct SelEx reference, but
+its original log and configuration are needed to verify comparability.
+Repeated paired seeds and a fixed validation protocol remain necessary;
+the available controls do not isolate every component. One-step projector
+effects may disagree with long-term backbone learning, known-class probes
+may favor sampled categories, and reciprocal agreement can be consistently
+wrong. The novel-class count is supplied rather than estimated.
 
-The available logs contain aggregate cluster accuracies. Without per-image
-predictions, we cannot examine class-specific confusions or relate failures
-to visible image properties. A direct audit of duplicate images and noisy
-labels has not been completed. The trained local-method weights were also
+Aggregate logs cannot reveal image-level confusions, duplicate images or
+noisy labels; these audits remain incomplete. Local-method weights were
 unavailable for independent reevaluation. The released population-policy
-model is a separate variant and does not validate the local-method result
-rows.
+checkpoint is a separate variant and does not validate the local-method rows.
+
+Full CRiSH ends training on Stanford Cars at 78.21/87.36/73.79\% All/Old/New,
+below every available component control. Its known-class summary score
+therefore does not guarantee long-term retention; complete histories remain
+in the repository evidence.
 
 The experiments cover three fine-grained datasets, with one seed on Cars
-and Aircraft and two on CUB. They
-support implementation and analysis, not a generalization-improvement,
-scientific-priority or statistical-significance claim. Related work already
-establishes hierarchy, reciprocal mining and update-guided supervision.
+and Aircraft and two on CUB. They do not establish improved generalization,
+scientific priority or statistical significance. Hierarchy, reciprocal mining
+and update-guided supervision already have substantial precedents.
 
 \Needspace{10\baselineskip}
 \section{Conclusion}
@@ -762,50 +761,5 @@ Supervised Contrastive Learning. In: NeurIPS 33 (2020).
 \url{https://proceedings.neurips.cc/paper/2020/hash/d89a66c7c80a29b1bdbab0f2a1a94af8-Abstract.html}
 
 \end{thebibliography}
-
-\clearpage
-\appendix
-\section{Reproducibility and Additional Results}\label{app:reproduce}
-The implementation, configurations and report sources are available at
-\url{https://github.com/hokylhoangkien/CRiSH-GCD}. The repository contains
-data-access instructions, pinned dependencies, train/evaluate commands and
-small result records from which the tables and policy curves can be
-regenerated. SelEx is pinned to
-\path{d8107b5458f3337b2d5342f79345a976037a1265}. Seven run histories contain
-1,394 validated SS evaluations, with archive hashes and paired All/Old/New
-values. The earlier full run and newer controls differ in seven source
-fingerprints, which is why their numerical differences are not treated as
-isolated component effects.
-
-\paragraph{Available trained model.}
-The release includes a Cars population-policy backbone from run
-\path{20261119T163351Z-5e9a6dec}, together with its configuration, checksums
-and original training source. It uses population-policy Abstain with local
-repair disabled; its recorded All/Old/New is 82.60/92.25/77.94\%. This is an
-additional variant, not the weights used for the local-method tables.
-All 58 recorded Python module fingerprints match its training revision.
-Strict DINOv2 loading and a finite CPU forward pass have been checked, but
-this compatibility check is not a new dataset evaluation. The evaluation-only
-configuration preserves feature and clustering settings while disabling
-training controllers. The original schema remains available for reproducing
-that policy. A backbone-only file cannot restore optimizer or controller state.
-
-\paragraph{Training dynamics.}
-At training completion, full CRiSH records 78.21/87.36/73.79\% All/Old/New,
-lower than each available Stanford Cars control. Its higher known-class
-summary score therefore does not guarantee better long-term retention.
-Complete endpoints remain in \path{evidence/supplement/endpoints.csv}, with
-run identifiers and source archive hashes. Figure~\ref{fig:curves} retains
-the unsmoothed trajectories; the six missing early full-run observations
-are not imputed. A matched no-repair trajectory is needed to separate
-controller effects from the schedule and other sources of instability.
-
-\FloatBarrier
-\begin{figure}[p]
-\centering\includegraphics[width=\textwidth]{figures/cars_ablation_curves.pdf}
-\caption{Stanford Cars learning curves under the four policies. All use SS-v2.
-The trajectories are unsmoothed and missing observations remain absent.}
-\label{fig:curves}
-\end{figure}
 
 \end{document}

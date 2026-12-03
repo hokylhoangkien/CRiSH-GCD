@@ -1,8 +1,9 @@
 # Paper sources
 
 `report.tex` is the main document. It uses the unmodified official Springer
-LNCS class. `figures/pipeline.tex` is the editable vector diagram; the policy
-curves and six tables are generated from the records in `evidence/`.
+LNCS class. `figures/pipeline.tex` is the editable vector diagram. Six tables and the
+separate diagnostic curves are generated from the records in `evidence/`;
+the diagnostic curves are not included in the report PDF.
 `figures/selex_overview.png` is reproduced unchanged from the official SelEx
 repository, with caption attribution, provenance in `evidence/` and its MIT
 notice in `figures/SelEx-MIT.txt`.

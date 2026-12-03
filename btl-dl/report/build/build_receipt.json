@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "built_utc": "2026-12-03T11:12:43.633490+00:00",
+  "built_utc": "2026-12-03T11:18:27.259351+00:00",
   "compiler": "Tectonic 0.17.0",
   "source_sha256": {
-    "report.tex": "1b3ec2f569cfb1ed25c0f82caaa0173557dabfaa63f649daf769829c52f3823a",
+    "report.tex": "8b12d538e61a8dfc42c27a1368da14816ffc1a2095a6914a874eeebc96448856",
     "llncs.cls": "04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2",
     "generated/comparison.tex": "48476380176f6e06dacabd7343d2af3fdc1206b395f40f32ba22019adba1021d",
     "generated/dataset_counts.tex": "dc23727c0ee6b9f0642ecf17ea4245179c45a79f2090dac665ad72013f09b533",
@@ -53,14 +53,14 @@
     "evidence/aircraft/environment.txt": "8e39181c2bdbafd3e65686ee18b4518824064c4bcc59c02de45e770c273dfba8",
     "evidence/cars/environment.txt": "8e39181c2bdbafd3e65686ee18b4518824064c4bcc59c02de45e770c273dfba8",
     "prepare_supplement.py": "bbc0c9a5932e7752982df47042a3f1351be4e0f6ceb9bf7983b81283c566ae74",
-    "build_report.py": "1ec23b9fc025b0287961fedc3751e21200ff17b86862073a803a59bfdfacf9f9",
+    "build_report.py": "5cb07f9be916b410c2d384dde6809ecdbe268241e70f3d8a3c84e3762563f01b",
     "package_report.py": "7fcdcd479afd9f4c3d3d85fbcd72e873740c4f82068255006e94348cabc3de71",
     "prepare_paper_tables.py": "01491e12c7da581f4d58814e726db954304d16bc953f3427c19f8a639a1e12a5",
     "prepare_evidence.py": "f86780eee46270b4a79b722287dcee0d33d8db74fe23dceb503369611dd2d0e8",
     "requirements.txt": "98b1d33118eb73943957397336ee60b711b85d771fcff8713b279ebb3f6148c5"
   },
-  "pdf_sha256": "71528d907bb22a445dff0f9f02e12fdc96e7888af7d3315da63f6ebee9736a0f",
-  "page_count": 21,
+  "pdf_sha256": "fe1300afa60ad8547c5eabc95097fb5329cf9824b812278d17fa2712c804f114",
+  "page_count": 19,
   "overfull_boxes": [],
   "reference_count": 32,
   "checks": [

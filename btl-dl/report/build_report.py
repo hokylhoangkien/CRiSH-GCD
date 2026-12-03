@@ -76,7 +76,7 @@ def main():
         reader=PdfReader(pdf)
         pages=[p.extract_text() for p in reader.pages]
         body='\n'.join(pages)
-        for phrase in ('84.0','82.8','79.3','78.21','82.60',
+        for phrase in ('84.0','82.8','79.3','78.21',
                        'Limitations','References','AI assistance','Meta-Weight-Net',
                        'Tran Huynh Ha Lam','Nguyen Huy Luong','Nguyen Tuan Khoi',
                        'Course instructor','This Paper'):
