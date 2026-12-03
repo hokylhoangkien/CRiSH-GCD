@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "built_utc": "2026-12-03T11:03:25.328877+00:00",
+  "built_utc": "2026-12-03T11:08:02.592792+00:00",
   "compiler": "Tectonic 0.17.0",
   "source_sha256": {
-    "report.tex": "ae2c5767c8361be8e636f62f583224360f2d6c5bd70e83df5eec20a1cbc3492a",
+    "report.tex": "25a6e74bfb45a05c9b4f882692b446e9080de1fc174e7cd26531d3f7a11dfe91",
     "llncs.cls": "04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2",
     "generated/comparison.tex": "48476380176f6e06dacabd7343d2af3fdc1206b395f40f32ba22019adba1021d",
     "generated/dataset_counts.tex": "dc23727c0ee6b9f0642ecf17ea4245179c45a79f2090dac665ad72013f09b533",
@@ -57,7 +57,7 @@
     "prepare_evidence.py": "f86780eee46270b4a79b722287dcee0d33d8db74fe23dceb503369611dd2d0e8",
     "requirements.txt": "98b1d33118eb73943957397336ee60b711b85d771fcff8713b279ebb3f6148c5"
   },
-  "pdf_sha256": "aa6f22f5a47dcb8780a283ef692fd3a23608829420cb081764200cf1fd2ed5b6",
+  "pdf_sha256": "96b00b3cfa62a67c119afc038651e5e88fc98fb59386d9a40174c20fd76ec732",
   "page_count": 20,
   "overfull_boxes": [],
   "reference_count": 32,

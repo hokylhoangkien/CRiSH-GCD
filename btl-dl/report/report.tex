@@ -9,6 +9,7 @@
 \newcommand{\cmark}{\ding{51}}
 \newcommand{\xmark}{\ding{55}}
 \usepackage{booktabs,tabularx,array}
+\usepackage{placeins,needspace}
 \usepackage{xurl}
 \emergencystretch=3em
 \usepackage[hidelinks,breaklinks]{hyperref}
@@ -325,6 +326,7 @@ permits up to eight accepted actions, with eight confirmation folds and a
 overrun it. Fresh partitions are reconstructed at each epoch. Refreshes use warm-up $W=10$ and interval $R=5$; committed edits last for the
 current training interval. Missing controller logs are not treated as zero edits.
 
+\noindent\begin{minipage}{\linewidth}
 \paragraph{Algorithm 1: one bounded CRiSH refresh.}
 Input: fresh state $\HH_0$, legal-label registry, frozen features,
 projector parameters and live SGD snapshot. Output: supervision $\HH$.
@@ -344,6 +346,7 @@ the next unused fold using Eq.~\eqref{eq:accept}; stop if it fails.
 \item Commit only the accepted supervision state, remove other actions on
 that image, and rescore remaining alternatives. Return $\HH$.
 \end{enumerate}
+\end{minipage}\par\smallskip
 Main SGD then updates the live network using Eq.~\eqref{eq:objective}.
 Virtual candidate parameters are never installed into it. Numerical or
 unrecoverable refresh failures retain/restore the original state as recorded
@@ -361,6 +364,7 @@ follow \path{crish/ablation.py} and \path{crish/engine.py}.
 
 
 \section{Experiments}\label{sec:evaluation}
+\FloatBarrier
 \subsection{Datasets and Implementation}
 We use the fine-grained SSB/GCD splits~\cite{gcd,ssb} of Stanford
 Cars~\cite{cars}, CUB-200-2011~\cite{cub}, and FGVC-Aircraft~\cite{aircraft}.
@@ -371,7 +375,7 @@ benchmark, not a source of category-specific model rules. CUB uses RGB
 images without part or attribute supervision; Aircraft uses the 100-variant
 trainval/test protocol. Table~\ref{tab:data} gives observed membership counts.
 
-\begin{table}[tb]
+\begin{table}[!htbp]
 \caption{Training-pool composition from archived readiness records. Old/New
 counts refer to the evaluated unlabeled pool. All images are used within the
 benchmark's transductive training setting.}
@@ -413,6 +417,7 @@ torchvision 0.19.1+cu121 and RTX 3090 (24 GB). CPU validation for this source
 release covers loss/backward, label protection, RNG/optimizer isolation,
 loaders, metrics, ablation behavior and packaging; it is not a GPU benchmark.
 
+\FloatBarrier
 \subsection{Evaluation and Comparison Conditions}
 Semi-supervised $k$-means fits the training pool using only designated known
 anchors. We evaluate its unlabeled images under one global Hungarian-v2
@@ -447,8 +452,9 @@ The original disjoint test was also monitored in the historical runtime;
 a future strict generalization study must reserve development/test rules
 before model selection.
 
+\FloatBarrier
 \subsection{Comparison with Reported Baselines}
-\begin{table}[tb]
+\begin{table}[!htbp]
 \caption{Selected DINOv2 GCD results (\%). Bold: highest displayed value;
 underline: second distinct value. $^*$ Source-reported via SelEx's comparison
 of GCD, SimGCD and $\mu$GCD~\cite{selex,mugcd}. Corrected SelEx is the pinned
@@ -466,6 +472,7 @@ selected baselines are contextual rather than a comprehensive state-of-the-art
 survey. The model-level contribution under investigation is the supervision
 controller, not the stronger backbone or a new clustering decoder.
 
+\FloatBarrier
 \subsection{Stanford Cars Baseline Run}
 The group also ran unmodified SelEx on Stanford Cars under the same
 reported conditions as CRiSH. Table~\ref{tab:cars-baseline} compares their
@@ -477,7 +484,7 @@ comparison shows no known-class accuracy sacrifice at the reported operating
 point, even though the controller's internal guard alone cannot guarantee
 that behavior.
 
-\begin{table}[tb]
+\begin{table}[!htbp]
 \caption{Stanford Cars SS summaries (\%). The SelEx run was reported by the
 group under the same conditions; its raw artifacts are pending verification.
 Both rows use the All-based summary convention. Bold and underline mark the
@@ -493,6 +500,7 @@ Old- and New-based SelEx summaries are preserved in the evidence record;
 they are not mixed into the All-based comparison. This is not an independent
 held-out-test assessment.
 
+\FloatBarrier
 \subsection{Ablations and Component Combinations}
 Table~\ref{tab:ablation} presents the component combinations on Stanford
 Cars. In column E, \cmark{} denotes reciprocal cross-view proposal priority,
@@ -506,7 +514,7 @@ Proposal retains evidence-based Move eligibility; it is not a complete
 no-evidence control. No independent no-Move or no-confirmation measurement
 is supplied.
 
-\begin{table}[tb]
+\begin{table}[!htbp]
 \caption{Stanford Cars component summaries (\%). \cmark/\xmark: enabled/disabled;
 R: randomized proposal ordering. The corrected SelEx row is source-reported,
 not the group's separate baseline run in Table~\ref{tab:cars-baseline}.
@@ -541,13 +549,14 @@ significance. Cars/Aircraft lack repeated full runs in this evidence set.
 The completion check and policy curves in the appendix expose late
 performance degradation; they are retained alongside the main summaries.
 
-\begin{table}[tb]
+\begin{table}[!htbp]
 \caption{CUB-200-2011 per-seed summary results and descriptive variability (\%).
 Two seeds are insufficient for a stable uncertainty estimate; no paired
 baseline is available.}
 \label{tab:seeds}\centering\reporttable{cub_summary.tex}
 \end{table}
 
+\FloatBarrier
 \subsection{Interventions and Recorded Cost}
 Cars records all 38 scheduled refreshes and 117 accepted edits (65 Move,
 52 Abstain). Available CUB logs record 225 edits (one Move, 224 Abstain),
@@ -557,7 +566,7 @@ not semantic correction accuracy. No labeled assignments were changed in the
 recorded safeguards. CUB's dominant Abstain behavior motivates checking
 whether the controller discards useful novel supervision.
 
-\begin{table}[tb]
+\begin{table}[!htbp]
 \caption{Recorded training costs on RTX 3090, input 224 and batch 128.
 Epoch-loop sums include extraction, repair and SGD, but exclude startup,
 checkpoint writing, evaluation workers and downtime. Memory is peak PyTorch
@@ -570,6 +579,7 @@ No matched baseline overhead, inference latency or throughput is available,
 so no efficiency advantage is claimed. Real wall-clock/billing cost can
 exceed the logged intervals, especially for resumed jobs.
 
+\FloatBarrier
 \section{Limitations}
 The group-run Cars baseline supplies a direct SelEx reference, but its
 original log and configuration are not yet available for checking all
@@ -593,6 +603,7 @@ support implementation and analysis, not a generalization-improvement,
 scientific-priority or statistical-significance claim. Related work already
 establishes hierarchy, reciprocal mining and update-guided supervision.
 
+\Needspace{10\baselineskip}
 \section{Conclusion}
 CRiSH-GCD treats hierarchical supervision as a state that can be kept,
 partially withdrawn or reassigned. Reciprocal evidence locates candidate
@@ -736,6 +747,7 @@ Supervised Contrastive Learning. In: NeurIPS 33 (2020).
 
 \end{thebibliography}
 
+\clearpage
 \appendix
 \section{Reproducibility and Additional Results}\label{app:reproduce}
 The implementation, configurations and report sources are available at
@@ -748,6 +760,19 @@ regenerated. SelEx is pinned to
 values. The earlier full run and newer controls differ in seven source
 fingerprints, which is why their numerical differences are not treated as
 isolated component effects.
+
+\paragraph{Available trained model.}
+The release includes a Cars population-policy backbone from run
+\path{20261119T163351Z-5e9a6dec}, together with its configuration, checksums
+and original training source. It uses population-policy Abstain with local
+repair disabled; its recorded All/Old/New is 82.60/92.25/77.94\%. This is an
+additional variant, not the weights used for the local-method tables.
+All 58 recorded Python module fingerprints match its training revision.
+Strict DINOv2 loading and a finite CPU forward pass have been checked, but
+this compatibility check is not a new dataset evaluation. The evaluation-only
+configuration preserves feature and clustering settings while disabling
+training controllers. The original schema remains available for reproducing
+that policy. A backbone-only file cannot restore optimizer or controller state.
 
 \paragraph{Training dynamics.}
 At training completion, full CRiSH is lower than each available Cars control
@@ -762,7 +787,7 @@ early full-run observations are not imputed. A matched no-repair trajectory
 is needed to separate controller effects from the schedule and other sources
 of instability.
 
-\begin{table}[tb]
+\begin{table}[!htbp]
 \caption{Stanford Cars training-completion diagnostic (\%). These are the last
 recorded SS evaluations, not the main SS summary values in
 Table~\ref{tab:ablation}. Bold and underline mark the highest and second
@@ -770,24 +795,12 @@ distinct values. Source and replication limitations also apply.}
 \label{tab:completion}\centering\reporttable{completion_cars.tex}
 \end{table}
 
+\FloatBarrier
 \begin{figure}[p]
 \centering\includegraphics[width=\textwidth]{figures/cars_ablation_curves.pdf}
 \caption{Stanford Cars learning curves under the four policies. All use SS-v2.
 The trajectories are unsmoothed and missing observations remain absent.}
 \label{fig:curves}
 \end{figure}
-
-\paragraph{Available trained model.}
-The release includes a Cars population-policy backbone from run
-\path{20261119T163351Z-5e9a6dec}, together with its configuration, checksums
-and original training source. It uses population-policy Abstain with local
-repair disabled; its recorded All/Old/New is 82.60/92.25/77.94\%. This is an
-additional variant, not the weights used for the local-method tables.
-All 58 recorded Python module fingerprints match its training revision.
-Strict DINOv2 loading and a finite CPU forward pass have been checked, but
-this compatibility check is not a new dataset evaluation. The evaluation-only
-configuration preserves feature and clustering settings while disabling
-training controllers. The original schema remains available for reproducing
-that policy. A backbone-only file cannot restore optimizer or controller state.
 
 \end{document}
