@@ -1,0 +1,13 @@
+{
+  "asset": "figures/selex_overview.png",
+  "source_url": "https://raw.githubusercontent.com/SarahRastegar/SelEx/d8107b5458f3337b2d5342f79345a976037a1265/assets/selex.png",
+  "source_repository": "https://github.com/SarahRastegar/SelEx",
+  "revision": "d8107b5458f3337b2d5342f79345a976037a1265",
+  "source_path": "assets/selex.png",
+  "sha256": "eaf76dc26cae05c34051321abbf0c211dc61ed02c46657bd4e8d832e547a2b3b",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2024 Sarah Rastegar",
+  "license_copy": "figures/SelEx-MIT.txt",
+  "changes": "None; original PNG reproduced at page width",
+  "caption_scope": "Original conceptual illustration from SelEx; not a CRiSH result or a claim about modified runtime"
+}

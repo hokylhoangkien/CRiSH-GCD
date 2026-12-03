@@ -34,7 +34,6 @@ def main():
         assert hashlib.sha256(p.read_bytes()).hexdigest()==item['sha256']
         records.append(json.loads(p.read_text()))
     def best(r):return max(r['evaluations'],key=lambda e:(e['all_acc'],-e['epoch_number']))
-    def final(r):return next(e for e in r['evaluations'] if e['epoch_number']==r['final_epoch'])
     datasets=('cub','scars','aircraft')
     full=[]
     for dataset in datasets:
@@ -61,10 +60,6 @@ def main():
     cells=list(zip(*(marked([row[i] for row in values],2) for i in range(3))))
     table('ablation.tex','lcccccrrr',r'Configuration & E & A & M & CF & C & All & Old & New',
           [[name,*c,*row] for name,c,row in zip(labels,components,cells)])
-    order=('full','no_abstain','evidence_only','random_proposal')
-    labels=('Full CRiSH-GCD','Without Abstain','Evidence-Only','Random Proposal')
-    cells=list(zip(*(marked([100*final(cars[v])[k] for v in order],2) for k in KEYS)))
-    table('completion_cars.tex','lrrr',r'Configuration & All & Old & New',[[name,*row] for name,row in zip(labels,cells)])
     cub=sorted([r for r in records if r['config']['dataset_name']=='cub'],key=lambda r:r['config']['seed'])
     rows=[[f"Seed {r['config']['seed']}",*[f'{100*best(r)[k]:.2f}' for k in KEYS]] for r in cub]
     rows.append(['Mean $\\pm$ sample std',*[f'${statistics.mean(100*best(r)[k] for r in cub):.2f}\\pm{statistics.stdev(100*best(r)[k] for r in cub):.2f}$' for k in KEYS]])
@@ -78,6 +73,6 @@ def main():
     table('cars_baseline.tex','lrrr',r'Method & All & Old & New',
           [[name,*row] for name,row in zip(('SelEx (group run)','CRiSH-GCD'),cells)])
     summary=json.loads((HERE/'evidence/summary.json').read_text())
-    print('Generated ranked comparison/ablation/completion tables and paired CUB summaries.')
+    print('Generated ranked comparison/ablation tables and paired CUB summaries.')
 
 if __name__=='__main__':main()

@@ -1,9 +1,11 @@
-Third-party software
+Third-party software and figures
 
 SelEx
   Source: https://github.com/SarahRastegar/SelEx
   Revision: d8107b5458f3337b2d5342f79345a976037a1265
   Copyright (c) 2024 Sarah Rastegar. MIT license: upstream/SelEx/LICENSE.
+  The report reproduces assets/selex.png as figures/selex_overview.png,
+  with caption attribution and a bundled MIT notice in btl-dl/report/figures/SelEx-MIT.txt.
   The vendored reference is unmodified. selex_runtime adapts its configuration,
   data access, hierarchy extraction and evaluation to the CRiSH training loop.
 

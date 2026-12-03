@@ -30,7 +30,8 @@ def main():
     with zipfile.ZipFile(target) as z:
         assert z.testzip() is None
         for required in ('report.tex','report.pdf','llncs.cls','figures/pipeline.tex',
-                         'generated/comparison.tex','evidence/supplement/endpoints.csv'):
+                         'generated/comparison.tex','evidence/supplement/endpoints.csv',
+                         'figures/selex_overview.png','figures/SelEx-MIT.txt'):
             assert required in z.namelist(),required
     print(json.dumps(dict(status='passed',bundle=str(target),files=len(files),bytes=target.stat().st_size,
         sha256=hashlib.sha256(target.read_bytes()).hexdigest())))

@@ -21,7 +21,7 @@
 \newcommand{\ind}{\mathbf{1}}
 \DeclareMathOperator*{\argmax}{arg\,max}
 \hypersetup{pdftitle={CRiSH-GCD: Counterfactual Correction of Multilevel Pseudo-Supervision},
- pdfauthor={Phan Hoang Kien et al.}}
+ pdfauthor={Phan Hoang Kien, Dang Thi Thuy Vi, Tran Huynh Ha Lam, Nguyen Huy Luong, Nguyen Tuan Khoi}}
 
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
@@ -43,9 +43,8 @@
 \begin{document}
 \title{CRiSH-GCD: Counterfactual Correction of Multilevel Pseudo-Supervision for Generalized Category Discovery}
 \titlerunning{Counterfactual Correction for Generalized Category Discovery}
-% Names and affiliation retained from the existing project manuscript.
-\author{Phan Hoang Kien \and Dang Thi Thuy Vi \and Nguyen Vu Quoc An \and
- Duong Duc Tin \and Le Hong Trang}
+\author{Phan Hoang Kien \and Dang Thi Thuy Vi \and Tran Huynh Ha Lam \and
+ Nguyen Huy Luong \and Nguyen Tuan Khoi\thanks{Course instructor.}}
 \authorrunning{P. H. Kien et al.}
 \institute{Faculty of Computer Science and Engineering,\\
  Ho Chi Minh City University of Technology, VNU-HCM, Vietnam}
@@ -117,6 +116,23 @@ Novel category discovery transfers knowledge from labeled classes to cluster an 
 
 \subsection{Hierarchical and Geometric Supervision in GCD}
 Fine-grained GCD has increasingly moved from flat partitions toward supervision that reflects the hierarchy of categories. InfoSieve~\cite{infosieve} learns an implicit category tree through self-coding, and guided cluster aggregation~\cite{gca} builds hierarchical cluster structure from local neighborhoods. SelEx~\cite{selex} learns self-expertise by contrasting each image with semantically close alternatives and by applying supervised and pseudo-supervised contrastive objectives over a hierarchy of semi-supervised clusterings; in its corrected form~\cite{selexcode}, the hierarchy is derived from the finest partition by grouping its prototypes, and coarse levels are activated progressively. HypGCD~\cite{hypgcd} couples instance--class objectives with local instance--instance hierarchies mined from $K$-reciprocal neighborhoods. LEAH~\cite{leah} models hierarchy along a different axis, the compositional relation between key objects and the whole image.
+
+Figure~\ref{fig:selex-concept} illustrates the SelEx motivation. Conventional
+contrastive supervision can treat visually different negatives alike, whereas
+self-expertise uses the hierarchy to vary their interaction. This makes the
+quality of an assignment consequential: its influence extends to the training
+relations formed around it. CRiSH builds on that observation by testing whether
+a proposed change to those relations is beneficial before committing it.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/selex_overview.png}
+\caption{SelEx's conceptual comparison of contrastive learning and
+self-expertise~\cite{selex}, reproduced from the official repository~\cite{selexcode}.
+The animal hierarchy illustrates how semantic relations affect attraction
+and repulsion. ``This Paper'' in the original image refers to SelEx, not
+CRiSH-GCD. Copyright 2024 Sarah Rastegar; MIT license.}
+\label{fig:selex-concept}
+\end{figure}
 
 Across these methods, the hierarchy resides in the partition, in the embedding geometry, or in the image composition, and progress has come from better objectives and better hierarchy construction. CRiSH-GCD studies a discrete supervision-decision layer: it retains the partition stack and objective of corrected SelEx and determines, for each candidate image and level, whether the assignment is kept, withdrawn, or replaced. Because the decision layer is independent of how the hierarchy is constructed, we study it in Euclidean space, which keeps its effect separable from geometric design choices.
 
@@ -775,25 +791,14 @@ training controllers. The original schema remains available for reproducing
 that policy. A backbone-only file cannot restore optimizer or controller state.
 
 \paragraph{Training dynamics.}
-At training completion, full CRiSH is lower than each available Cars control
-on all three metrics (Table~\ref{tab:completion}). Its higher known-class
+At training completion, full CRiSH records 78.21/87.36/73.79\% All/Old/New,
+lower than each available Stanford Cars control. Its higher known-class
 summary score therefore does not guarantee better long-term retention.
-These rows are regenerated from the \texttt{fixed\_final} records in
-\path{evidence/supplement/endpoints.csv}; every source record identifies
-its run and archive hash. No result from CUB-200-2011, FGVC-Aircraft or the
-separate population-policy model enters this table.
-Figure~\ref{fig:curves} retains the unsmoothed trajectories; the six missing
-early full-run observations are not imputed. A matched no-repair trajectory
-is needed to separate controller effects from the schedule and other sources
-of instability.
-
-\begin{table}[!htbp]
-\caption{Stanford Cars training-completion diagnostic (\%). These are the last
-recorded SS evaluations, not the main SS summary values in
-Table~\ref{tab:ablation}. Bold and underline mark the highest and second
-distinct values. Source and replication limitations also apply.}
-\label{tab:completion}\centering\reporttable{completion_cars.tex}
-\end{table}
+Complete endpoints remain in \path{evidence/supplement/endpoints.csv}, with
+run identifiers and source archive hashes. Figure~\ref{fig:curves} retains
+the unsmoothed trajectories; the six missing early full-run observations
+are not imputed. A matched no-repair trajectory is needed to separate
+controller effects from the schedule and other sources of instability.
 
 \FloatBarrier
 \begin{figure}[p]

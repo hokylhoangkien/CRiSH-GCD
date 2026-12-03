@@ -40,7 +40,7 @@ def main():
     assert len(bibkeys) == len(set(bibkeys)), 'Duplicate bibliography key'
     assert cited == set(bibkeys), f'Unresolved or unused references: {cited ^ set(bibkeys)}'
     source_hashes = {str(p.relative_to(HERE)):sha(p)
-        for pattern in ('*.tex','*.cls','generated/*.tex','figures/*.pdf','figures/*.tex',
+        for pattern in ('*.tex','*.cls','generated/*.tex','figures/*.pdf','figures/*.png','figures/*.tex','figures/*.txt',
                         'evidence/**/*.json','evidence/**/*.csv','evidence/**/*.txt','*.py','requirements.txt')
         for p in HERE.glob(pattern) if p.name != 'official_samplepaper.tex'}
     version = subprocess.run([compiler,'--version'],capture_output=True,text=True,
@@ -76,8 +76,10 @@ def main():
         reader=PdfReader(pdf)
         pages=[p.extract_text() for p in reader.pages]
         body='\n'.join(pages)
-        for phrase in ('84.0','82.8','79.3','78.21','82.96','82.60',
-                       'Limitations','References','AI assistance','Meta-Weight-Net'):
+        for phrase in ('84.0','82.8','79.3','78.21','82.60',
+                       'Limitations','References','AI assistance','Meta-Weight-Net',
+                       'Tran Huynh Ha Lam','Nguyen Huy Luong','Nguyen Tuan Khoi',
+                       'Course instructor','This Paper'):
             assert phrase in body, f'Missing expected text: {phrase}'
         assert all(p.strip() for p in pages), 'Blank PDF page'
         for relative,value in source_hashes.items():

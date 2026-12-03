@@ -26,7 +26,7 @@ def release_files():
     for p in (ROOT/'btl-dl/report').rglob('*'):
         relative=p.relative_to(ROOT/'btl-dl/report')
         if (p.is_file() and not any(part.startswith('.') or part=='__pycache__' for part in relative.parts)
-                and relative.parts[0]!='build' and p.suffix in ('.py','.tex','.cls','.bst','.json','.csv','.jsonl','.txt','.md','.pdf')):
+                and relative.parts[0]!='build' and p.suffix in ('.py','.tex','.cls','.bst','.json','.csv','.jsonl','.txt','.md','.pdf','.png')):
             files.append(p)
     files.append(ROOT/'btl-dl/description.md')
     files.append(ROOT/'checkpoints/README.md')
