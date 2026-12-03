@@ -6,7 +6,7 @@ propose boundaries; Keep, Abstain and Move define candidate edits; a cloned
 projector step and separate legal-label probes decide which edits enter training.
 The implementation uses corrected **Euclidean SelEx** with DINOv2.
 
-[Read the paper](btl-dl/report/report.pdf) · [Download models and Overleaf sources](https://github.com/hokylhoangkien/CRiSH-GCD/releases/tag/coursework-2026-12-03)
+[Read the paper](btl-dl/report/report.pdf) · [Overleaf sources](https://github.com/hokylhoangkien/CRiSH-GCD/releases/tag/coursework-2026-12-03-r2) · [Trained model](checkpoints/README.md)
 
 ## Setup
 
@@ -115,7 +115,11 @@ or a tracked checkpoint ZIP.
 
 The paper reports recorded local-method summaries and component comparisons.
 It distinguishes source-reported baselines from observed runs and retains
-training-completion results. A same-source no-repair baseline, direct image-level
+training-completion results. The group-run Cars SelEx baseline reports
+80.71/92.60/74.97% All/Old/New, compared with 82.80/94.40/77.19% for local
+CRiSH under the same reported conditions. These All-based summaries retain
+all three metrics from each evaluation. The baseline log/configuration and
+source revision still need archiving and verification. Direct image-level
 error/duplicate/noise analysis and an independent final-test assessment remain
 open. Only CUB has two recorded seeds; no statistical significance is claimed.
 

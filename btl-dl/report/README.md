@@ -16,7 +16,7 @@ python3 -m venv .venv-report
 ```
 
 The last command creates `report-source.zip` for Overleaf. Select `report.tex`
-and pdfLaTeX. The [GitHub release](https://github.com/hokylhoangkien/CRiSH-GCD/releases/tag/coursework-2026-12-03)
+and pdfLaTeX. The [GitHub release](https://github.com/hokylhoangkien/CRiSH-GCD/releases/tag/coursework-2026-12-03-r2)
 also provides the PDF and Overleaf bundle. Each compiler invocation has a
 240-second limit. No training is run when rebuilding the report.
 

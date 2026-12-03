@@ -1,0 +1,41 @@
+{
+  "dataset": "Stanford Cars",
+  "method": "SelEx",
+  "status": "group_reported_run_summary",
+  "received_date": "2026-12-03",
+  "unit": "percent",
+  "evaluation_description": "SS-best as reported by the project group",
+  "comparison_conditions": {
+    "same_conditions_reported_by_group": true,
+    "independently_verified": false,
+    "raw_log_available_in_this_record": false,
+    "source_sha": null,
+    "seed": null,
+    "config": null
+  },
+  "records": [
+    {
+      "criterion": "best_all",
+      "epoch": 53,
+      "all_acc": 80.71,
+      "old_acc": 92.6,
+      "new_acc": 74.97
+    },
+    {
+      "criterion": "best_old",
+      "epoch": 47,
+      "all_acc": 80.11,
+      "old_acc": 93.6,
+      "new_acc": 73.59
+    },
+    {
+      "criterion": "best_new",
+      "epoch": 51,
+      "all_acc": 80.55,
+      "old_acc": 91.75,
+      "new_acc": 75.14
+    }
+  ],
+  "main_table_criterion": "best_all",
+  "note": "All three metrics in each record come from the same reported evaluation. Raw logs/configuration/checkpoint were not supplied with these summary values. No independent-test or paired-seed inference is implied."
+}

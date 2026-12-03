@@ -61,6 +61,14 @@ def main():
     rows=[[f"Seed {r['config']['seed']}",*[f'{100*best(r)[k]:.2f}' for k in KEYS]] for r in cub]
     rows.append(['Mean $\\pm$ sample std',*[f'${statistics.mean(100*best(r)[k] for r in cub):.2f}\\pm{statistics.stdev(100*best(r)[k] for r in cub):.2f}$' for k in KEYS]])
     table('cub_summary.tex','lrrr',r'Run & All & Old & New',rows)
+    baseline=json.loads((HERE/'evidence/cars_selex_group_report.json').read_text())
+    assert baseline['unit']=='percent' and baseline['dataset']=='Stanford Cars'
+    selected=next(r for r in baseline['records'] if r['criterion']=='best_all')
+    baseline_values=[selected[k] for k in KEYS]
+    local_values=[100*best(cars['full'])[k] for k in KEYS]
+    cells=list(zip(*(marked([baseline_values[i],local_values[i]],2) for i in range(3))))
+    table('cars_baseline.tex','lrrr',r'Method & All & Old & New',
+          [[name,*row] for name,row in zip(('SelEx (group run)','CRiSH-GCD'),cells)])
     summary=json.loads((HERE/'evidence/summary.json').read_text())
     print('Generated ranked comparison/ablation/completion tables and paired CUB summaries.')
 

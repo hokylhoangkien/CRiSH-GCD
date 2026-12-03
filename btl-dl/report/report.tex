@@ -424,8 +424,12 @@ Summary tables use maximum recorded All, with Old/New from the same evaluation; 
 labels and is not an untouched-test estimate. CUB averages two runs, while
 Cars and Aircraft have one. Complete histories, per-seed values and a
 training-completion check are preserved in Appendix~\ref{app:reproduce} and
-machine-readable evidence. Reported comparison rows come from published or
-corrected-source records, not newly reproduced controls. Corrected SelEx
+machine-readable evidence. Table~\ref{tab:cars-baseline} adds a group-run
+SelEx control on Cars, reported under the same experimental conditions as
+CRiSH. Its summary values are available, but the original log, configuration,
+seed and source revision have not yet been archived for verification. The
+cross-dataset comparison rows come from published or corrected-source
+records. Corrected SelEx
 uses a shorter schedule and three-seed aggregation, and source fingerprints
 differ between our historical full run and newer controls. Thus numerical
 rankings describe the displayed records rather than a proven algorithmic gain.
@@ -452,6 +456,33 @@ prevent interpreting the margins as controlled gains. In particular, these
 selected baselines are contextual rather than a comprehensive state-of-the-art
 survey. The model-level contribution under investigation is the supervision
 controller, not the stronger backbone or a new clustering decoder.
+
+\subsection{Stanford Cars Baseline Run}
+The group also ran unmodified SelEx on Stanford Cars under the same
+reported conditions as CRiSH. Table~\ref{tab:cars-baseline} compares their
+SS summaries using All as the common reporting criterion and retaining
+Old/New from the same evaluation. CRiSH reaches 82.80\% All, compared with
+80.71\% for SelEx, a difference of 2.09 percentage points. Its Old and New
+scores are also higher by 1.80 and 2.22 points, respectively. Thus this
+comparison shows no known-class accuracy sacrifice at the reported operating
+point, even though the controller's internal guard alone cannot guarantee
+that behavior.
+
+\begin{table}[tb]
+\caption{Stanford Cars SS summaries (\%). The SelEx run was reported by the
+group under the same conditions; its raw artifacts are pending verification.
+Both rows use the All-based summary convention. Bold and underline mark the
+higher and second value per column.}
+\label{tab:cars-baseline}\centering\input{generated/cars_baseline.tex}
+\end{table}
+
+These values provide a direct group-run reference beyond the published
+SelEx averages. They remain descriptive: the baseline's original artifacts
+are needed to verify the split, initialization, schedule and metric settings,
+and repeated paired runs are needed to assess variability. The additional
+Old- and New-based SelEx summaries are preserved in the evidence record;
+they are not mixed into the All-based comparison. This is not an independent
+held-out-test assessment.
 
 \subsection{Ablations and Component Combinations}
 Table~\ref{tab:ablation} presents the component combinations. E denotes proposal ordering: P uses reciprocal cross-view
@@ -529,10 +560,10 @@ so no efficiency advantage is claimed. Real wall-clock/billing cost can
 exceed the logged intervals, especially for resumed jobs.
 
 \section{Limitations}
-The main experimental limitation is the absence of a source-matched,
-unmodified SelEx control with repeated paired seeds and a fixed validation
-protocol. The
-available policy observations do not isolate every component. A one-step
+The group-run Cars baseline supplies a direct SelEx reference, but its
+original log and configuration are not yet available for checking all
+comparison conditions. Repeated paired seeds and a fixed validation protocol
+remain necessary. The available policy observations do not isolate every component. A one-step
 projector effect may disagree with long-term backbone learning; known-class
 probes can favor their sampled categories, and reciprocal agreement can be
 consistently wrong. Novel category count is supplied rather than estimated.
@@ -559,9 +590,10 @@ an edit enters training. The observed Cars controls show that stronger
 known-class summary accuracy need not coincide with the best All or New
 accuracy, and the completion results reveal limits to long-term retention.
 The proposed controller therefore remains a hypothesis about how to manage
-noisy supervision, rather than an established improvement over matched
-SelEx. A fixed-source comparison with repeated seeds and image-level error
-analysis is needed to determine when its additional decisions are beneficial.
+noisy supervision. The group-run Cars comparison is encouraging, with
+higher All, Old and New summary accuracy than SelEx, but verification of
+the baseline artifacts, repeated seeds and image-level error analysis are
+needed to establish when its additional decisions are beneficial.
 
 \paragraph{AI assistance disclosure.}
 AI tools assisted with implementation, analysis scripts and language editing.
