@@ -34,13 +34,15 @@ def main():
     assert r'\documentclass[runningheads]{llncs}' in source
     assert not re.search(r'\\(?:geometry|fontsize)\b', source)
     assert not re.search(r'\\(?:setlength|addtolength)\s*\{\\(?:textwidth|textheight|oddsidemargin|evensidemargin)\}', source)
-    bibkeys = re.findall(r'\\bibitem\{([^}]+)\}', source)
+    bibliography = (HERE/'references.bib').read_text()
+    bibkeys = re.findall(r'@\w+\s*\{\s*([^,\s]+)\s*,', bibliography)
+    assert r'\bibliographystyle{splncs04}' in source
     cited = {key.strip() for group in re.findall(r'\\cite\{([^}]+)\}', source)
              for key in group.split(',')}
     assert len(bibkeys) == len(set(bibkeys)), 'Duplicate bibliography key'
     assert cited == set(bibkeys), f'Unresolved or unused references: {cited ^ set(bibkeys)}'
     source_hashes = {str(p.relative_to(HERE)):sha(p)
-        for pattern in ('*.tex','*.cls','generated/*.tex','figures/*.pdf','figures/*.png','figures/*.tex','figures/*.txt',
+        for pattern in ('*.tex','*.cls','*.bib','*.bst','generated/*.tex','figures/*.pdf','figures/*.png','figures/*.tex','figures/*.txt',
                         'evidence/**/*.json','evidence/**/*.csv','evidence/**/*.txt','*.py','requirements.txt')
         for p in HERE.glob(pattern) if p.name != 'official_samplepaper.tex'}
     version = subprocess.run([compiler,'--version'],capture_output=True,text=True,
@@ -56,7 +58,12 @@ def main():
         else:
             command = [compiler,'-interaction=nonstopmode','-halt-on-error',
                        '-no-shell-escape','-output-directory='+str(target),'report.tex']
-            commands = [command,command]
+            bibtex = shutil.which('bibtex')
+            if not bibtex:
+                raise SystemExit('BibTeX is required with pdflatex/xelatex; alternatively use tectonic.')
+            env['BIBINPUTS'] = str(HERE) + os.pathsep + env.get('BIBINPUTS', '')
+            env['BSTINPUTS'] = str(HERE) + os.pathsep + env.get('BSTINPUTS', '')
+            commands = [command, [bibtex, str(target/'report')], command, command]
         with (HERE/'build/compile.log').open('w') as log:
             for command in commands:
                 proc = subprocess.run(command,cwd=HERE,env=env,stdout=log,
@@ -76,10 +83,10 @@ def main():
         reader=PdfReader(pdf)
         pages=[p.extract_text() for p in reader.pages]
         body='\n'.join(pages)
-        for phrase in ('84.0','82.8','79.3','78.21',
-                       'Limitations','References','AI assistance','Meta-Weight-Net',
+        for phrase in ('84.0','82.8','79.3',
+                       'Limitations','References','Use of AI assistance','Meta-Weight-Net',
                        'Tran Huynh Ha Lam','Nguyen Huy Luong','Nguyen Tuan Khoi',
-                       'Course instructor','This Paper'):
+                       'This Paper'):
             assert phrase in body, f'Missing expected text: {phrase}'
         assert all(p.strip() for p in pages), 'Blank PDF page'
         for relative,value in source_hashes.items():

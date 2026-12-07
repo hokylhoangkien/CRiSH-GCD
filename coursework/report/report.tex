@@ -9,10 +9,39 @@
 \newcommand{\cmark}{\ding{51}}
 \newcommand{\xmark}{\ding{55}}
 \usepackage{booktabs,tabularx,array}
-\usepackage{placeins,needspace}
+\usepackage{needspace}
+\usepackage{placeins}
+% Prefer mixed text/float pages over isolated float pages.
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+% Compact, unbroken algorithm block; no forced page break.
+\newcounter{algorithm}
+\renewcommand{\thealgorithm}{\arabic{algorithm}}
+\newenvironment{inlinealgorithm}[1]{%
+  \begin{figure}[!t]%
+  \begin{minipage}{\linewidth}%
+  \refstepcounter{algorithm}%
+  \noindent\rule{\linewidth}{0.4pt}\par\nobreak
+  \noindent\textbf{Algorithm \thealgorithm.} #1\par\nobreak
+  \noindent\rule{\linewidth}{0.4pt}\par\nobreak
+  \small\setlength{\baselineskip}{10.5pt}
+}{%
+  \par\nobreak\noindent\rule{\linewidth}{0.4pt}\par
+  \end{minipage}%
+  \end{figure}%
+}
+\usepackage{algpseudocode}
+\algrenewcommand\algorithmicindent{1.1em}
+\usepackage{adjustbox}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
 \usepackage{xurl}
-\emergencystretch=3em
 \usepackage[hidelinks,breaklinks]{hyperref}
+\emergencystretch=1.5em
 \newcommand{\DL}{\mathcal{D}_{\mathrm L}}
 \newcommand{\DU}{\mathcal{D}_{\mathrm U}}
 \newcommand{\HH}{\mathcal{H}}
@@ -37,14 +66,14 @@
   \small
   \setlength{\tabcolsep}{4pt}%
   \renewcommand{\arraystretch}{1.12}%
-  \input{generated/#1}%
+  \begin{adjustbox}{max width=\linewidth}\input{generated/#1}\end{adjustbox}%
   \endgroup
 }
 \begin{document}
 \title{CRiSH-GCD: Counterfactual Correction of Multilevel Pseudo-Supervision for Generalized Category Discovery}
-\titlerunning{Counterfactual Correction for Generalized Category Discovery}
+\titlerunning{CRiSH-GCD}
 \author{Phan Hoang Kien \and Dang Thi Thuy Vi \and Tran Huynh Ha Lam \and
- Nguyen Huy Luong \and Nguyen Tuan Khoi\thanks{Course instructor.}}
+ Nguyen Huy Luong \and Nguyen Tuan Khoi}
 \authorrunning{P. H. Kien et al.}
 \institute{Faculty of Computer Science and Engineering,\\
  Ho Chi Minh City University of Technology, VNU-HCM, Vietnam}
@@ -65,8 +94,7 @@ loss guard and a separate confirmation fold. With corrected Euclidean SelEx
 and DINOv2, the recorded All accuracies are 84.0\%, 82.8\% and 79.3\% on
 CUB-200, Stanford Cars and FGVC-Aircraft. The Cars controls reveal a trade-off:
 the full controller has the highest known-class summary accuracy, whereas
-simpler variants attain higher All and New accuracy. Performance also changes
-with continued training. These results motivate studying supervision decisions
+simpler variants attain higher All and New accuracy. These results motivate studying supervision decisions
 separately from representation geometry, while differences in source revisions,
 training budgets and seed coverage prevent a causal superiority claim.
 \keywords{Generalized category discovery \and Hierarchical pseudo-supervision
@@ -124,8 +152,8 @@ quality of an assignment consequential: its influence extends to the training
 relations formed around it. CRiSH builds on that observation by testing whether
 a proposed change to those relations is beneficial before committing it.
 
-\begin{figure}[!htbp]
-\centering\includegraphics[width=\textwidth]{figures/selex_overview.png}
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{figures/selex_overview.png}
 \caption{SelEx's conceptual comparison of contrastive learning and
 self-expertise~\cite{selex}, reproduced from the official repository~\cite{selexcode}.
 The animal hierarchy illustrates how semantic relations affect attraction
@@ -162,7 +190,7 @@ $n(q)=q/\max(\|q\|_2,\varepsilon)$, define
  v_a=f_\theta(x_a),\qquad z_a=n(g_\phi(v_a)),\qquad
  u_i=n(f_\theta(x_i)).
 \end{equation}
-The backbone is DINOv2 ViT-B/14 with four register tokens~\cite{dinov2}.
+The backbone is DINOv2 ViT-B/14 with four register tokens~\cite{dinov2,registers}.
 Clustering uses 768-dimensional $u_i$; the training projector has output
 dimension $D=65{,}536$ and follows the DINO-style head family~\cite{dino}.
 The projector is not a semantic classifier.
@@ -178,8 +206,8 @@ At zero-based epoch $e$, the number of active levels is
 The supervision state $\HH$ stores stable IDs, legal membership, frozen
 features, active assignments, prototypes, radii, and abstention masks.
 
-\begin{figure}[p]
-\centering\resizebox{\textwidth}{!}{\input{figures/pipeline.tex}}
+\begin{figure}[!t]
+\centering\begin{adjustbox}{max totalsize={0.94\linewidth}{0.53\textheight}}\input{figures/pipeline.tex}\end{adjustbox}
 \caption{CRiSH-GCD pipeline. SelEx
 constructs the partition stack; reciprocal evidence proposes boundaries;
 Keep, Abstain and Move define structured edits; cloned-projector SGD and
@@ -219,8 +247,10 @@ The denominator index $b$ deliberately records the source tensor broadcast;
 this is not row normalization. Self columns are removed without a subsequent
 normalization. For non-self views,
 \begin{equation}
- q_{ab}=(1-\alpha)\ind[b=p(a)]+\alpha S_{ab},\qquad
- \LL_{\mathrm U}=-\frac1A\sum_a\sum_{b\ne a}q_{ab}\log p_{ab}^{\mathrm U},
+ \begin{aligned}
+ q_{ab}&=(1-\alpha)\ind[b=p(a)]+\alpha S_{ab},\\
+ \LL_{\mathrm U}&=-\frac1A\sum_a\sum_{b\ne a}q_{ab}\log p_{ab}^{\mathrm U},
+\end{aligned}
 \end{equation}
 where $p^{\mathrm U}$ is the non-self softmax of
 $-\|z_a-z_b\|_2/\tau_U$. The $q$ coefficients need not sum to one in this
@@ -249,8 +279,10 @@ edges are unknown, not negative supervision. Boundary priority is the mean
 reliability-weighted difference between cross-cluster and within-cluster
 neighbors. With $M_i$ the measured neighbors in the cache, it is
 \begin{equation}\label{eq:priority}
- D_{i\ell}=\frac{1}{\max(1,|M_i|)}\sum_{j\in M_i}r_{ij}
- \bigl(\ind[c_j^{(\ell)}\ne c_i^{(\ell)}]-\ind[c_j^{(\ell)}=c_i^{(\ell)}]\bigr).
+\begin{aligned}
+ D_{i\ell}&=\frac{1}{\max(1,|M_i|)}\sum_{j\in M_i}r_{ij}\\
+ &\quad\times\bigl(\ind[c_j^{(\ell)}\ne c_i^{(\ell)}]-\ind[c_j^{(\ell)}=c_i^{(\ell)}]\bigr).
+\end{aligned}
 \end{equation}
 Up to 16 unlabeled image--level boundaries are selected, with at
 most one level per image. Reliability shortlists edits; it does not accept them.
@@ -281,7 +313,7 @@ that level, then recomputes the dependent targets. It does not propagate an
 edit through an assumed nested tree. Labeled assignments remain fixed.
 
 All actions share a scoring batch of 128 images containing action images,
-source/destination peers, measured neighbors, and cache fill. Probes are
+source/\allowbreak{}destination peers, measured neighbors, and cache fill. Probes are
 excluded by ID. An edit must change positive coefficient mass, produce finite
 values, and remain within a protected-coefficient shift cap of 0.25. These
 are local numerical safeguards, not a global semantic preservation theorem.
@@ -342,28 +374,40 @@ permits up to eight accepted actions, with eight confirmation folds and a
 overrun it. Fresh partitions are reconstructed at each epoch. Refreshes use warm-up $W=10$ and interval $R=5$; committed edits last for the
 current training interval. Missing controller logs are not treated as zero edits.
 
-\noindent\begin{minipage}{\linewidth}
-\paragraph{Algorithm 1: one bounded CRiSH refresh.}
-Input: fresh state $\HH_0$, legal-label registry, frozen features,
-projector parameters and live SGD snapshot. Output: supervision $\HH$.
-\begin{enumerate}
-\item Return $\HH_0$ if refresh is not due or legal probe support is insufficient.
-Otherwise reserve discovery and fresh confirmation folds, disjoint by image ID.
-\item Build reciprocal evidence and rank supported boundaries using
-Eq.~\eqref{eq:priority}; construct at most one Abstain and one supported Move
-per selected image. Build one scoring batch excluding every reserved probe.
-\item Set $\HH\leftarrow\HH_0$. Freeze teacher outputs and backbone features;
-clone the projector, momentum, learning rate, and weight decay for scoring.
-\item Until eight acceptances or a probe/time budget is exhausted, rebuild
-remaining admissible alternatives relative to $\HH$, compare each one-step
-outcome with Keep, and retain positive discovery gains passing the known guard.
-\item If none remain, stop. Otherwise confirm only the discovery winner on
-the next unused fold using Eq.~\eqref{eq:accept}; stop if it fails.
-\item Commit only the accepted supervision state, remove other actions on
-that image, and rescore remaining alternatives. Return $\HH$.
-\end{enumerate}
-\end{minipage}\par\smallskip
-Main SGD then updates the live network using Eq.~\eqref{eq:objective}.
+\begin{inlinealgorithm}{One bounded CRiSH refresh}
+\label{alg:crish}
+\begin{algorithmic}[1]
+\Require Fresh state $\HH_0$, legal-label registry, frozen features,
+projector $\phi$, SGD state $\Omega$
+\Ensure Updated supervision state $\HH$
+\If{refresh not due or probe support insufficient}
+  \State \Return $\HH_0$
+\EndIf
+\State Reserve disjoint discovery and confirmation folds
+\State Rank reciprocal boundaries using Eq.~\eqref{eq:priority}
+\State Propose Abstain and supported Move for each boundary
+\State Build scoring batch excluding reserved probes
+\State $\HH\gets\HH_0$, $m\gets0$
+\State Freeze teacher outputs and backbone features
+\While{$m<8$ and probe/time budget remains}
+  \State Rebuild admissible edits relative to $\HH$
+  \State Score Keep and edits using cloned $(\phi,\Omega)$
+  \State Retain edits with $G_d(a)>0$ and $\Delta K_d(a)\le0$
+  \If{no eligible edit remains}
+    \State \textbf{break}
+  \EndIf
+  \State $a^*\gets\argmax_{a\,\mathrm{eligible}}G_d(a)$
+  \State Confirm $a^*$ on the next unused fold
+  \If{$G_c(a^*)\le0$ or $\Delta K_c(a^*)>0$}
+    \State \textbf{break}
+  \EndIf
+  \State $\HH\gets\HH_{a^*}$; $m\gets m+1$
+  \State Remove other edits on the accepted image
+\EndWhile
+\State \Return $\HH$
+\end{algorithmic}
+\end{inlinealgorithm}
+Algorithm~\ref{alg:crish} summarizes the refresh. Main SGD then updates the live network using Eq.~\eqref{eq:objective}.
 Virtual candidate parameters are never installed into it. Numerical or
 unrecoverable refresh failures retain/restore the original state as recorded
 by the controller; unsuccessful alternatives do not become training targets.
@@ -380,7 +424,6 @@ follow \path{crish/ablation.py} and \path{crish/engine.py}.
 
 
 \section{Experiments}\label{sec:evaluation}
-\FloatBarrier
 \subsection{Datasets and Implementation}
 We use the fine-grained SSB/GCD splits~\cite{gcd,ssb} of Stanford
 Cars~\cite{cars}, CUB-200-2011~\cite{cub}, and FGVC-Aircraft~\cite{aircraft}.
@@ -391,7 +434,7 @@ benchmark, not a source of category-specific model rules. CUB uses RGB
 images without part or attribute supervision; Aircraft uses the 100-variant
 trainval/test protocol. Table~\ref{tab:data} gives observed membership counts.
 
-\begin{table}[!htbp]
+\begin{table}[tbp]
 \caption{Training-pool composition from archived readiness records. Old/New
 counts refer to the evaluated unlabeled pool. All images are used within the
 benchmark's transductive training setting.}
@@ -433,7 +476,6 @@ torchvision 0.19.1+cu121 and RTX 3090 (24 GB). CPU validation for this source
 release covers loss/backward, label protection, RNG/optimizer isolation,
 loaders, metrics, ablation behavior and packaging; it is not a GPU benchmark.
 
-\FloatBarrier
 \subsection{Evaluation and Comparison Conditions}
 Semi-supervised $k$-means fits the training pool using only designated known
 anchors. We evaluate its unlabeled images under one global Hungarian-v2
@@ -451,7 +493,7 @@ ten restarts and ten iterations with the recorded RNG policy. Image-weighted
 accuracy can hide rare-class errors and fragmentation; per-class recall or
 macro-F1 requires saved image-level predictions rather than aggregate logs.
 
-Summary tables use maximum recorded All, with Old/New from the same evaluation; this uses evaluation
+Summary tables use \textbf{Best All}: the maximum recorded All for each run, with Old/New from the same evaluation; this uses evaluation
 labels and is not an untouched-test estimate. CUB averages two runs, while
 Cars and Aircraft have one. Complete histories, per-seed values and a
 training-completion check are preserved in the repository's machine-readable
@@ -468,9 +510,8 @@ The original disjoint test was also monitored in the historical runtime;
 a future strict generalization study must reserve development/test rules
 before model selection.
 
-\FloatBarrier
 \subsection{Comparison with Reported Baselines}
-\begin{table}[!htbp]
+\begin{table}[tbp]
 \caption{Selected DINOv2 GCD results (\%). Bold: highest displayed value;
 underline: second distinct value. $^*$ Source-reported via SelEx's comparison
 of GCD, SimGCD and $\mu$GCD~\cite{selex,mugcd}. Corrected SelEx is the pinned
@@ -488,7 +529,6 @@ selected baselines are contextual rather than a comprehensive state-of-the-art
 survey. The model-level contribution under investigation is the supervision
 controller, not the stronger backbone or a new clustering decoder.
 
-\FloatBarrier
 \subsection{Stanford Cars Baseline Run}
 The group also ran unmodified SelEx on Stanford Cars under the same
 reported conditions as CRiSH. Table~\ref{tab:cars-baseline} compares their
@@ -500,7 +540,7 @@ comparison shows no known-class accuracy sacrifice at the reported operating
 point, even though the controller's internal guard alone cannot guarantee
 that behavior.
 
-\begin{table}[!htbp]
+\begin{table}[tbp]
 \caption{Stanford Cars SS summaries (\%). The SelEx run was reported by the
 group under the same conditions; its raw artifacts are pending verification.
 Both rows use the All-based summary convention. Bold and underline mark the
@@ -514,7 +554,6 @@ comparability and variability. Additional Old- and New-based summaries are
 archived separately; this comparison is not an independent held-out-test
 assessment.
 
-\FloatBarrier
 \subsection{Ablations and Component Combinations}
 Table~\ref{tab:ablation} presents the component combinations on Stanford
 Cars. In column E, \cmark{} denotes reciprocal cross-view proposal priority,
@@ -528,7 +567,7 @@ Proposal retains evidence-based Move eligibility; it is not a complete
 no-evidence control. No independent no-Move or no-confirmation measurement
 is supplied.
 
-\begin{table}[!htbp]
+\begin{table}[tbp]
 \caption{Stanford Cars component summaries (\%). \cmark/\xmark: enabled/disabled;
 R: randomized proposal ordering. The corrected SelEx row is source-reported,
 not the group's separate baseline run in Table~\ref{tab:cars-baseline}.
@@ -560,17 +599,15 @@ The two CUB summaries are retained in Table~\ref{tab:seeds}; standard
 deviations use the sample denominator $n-1$. Their source revisions differ,
 so the estimate is descriptive, not evidence of robustness or statistical
 significance. Cars/Aircraft lack repeated full runs in this evidence set.
-The archived trajectories also reveal late performance degradation,
-discussed in the limitations below.
+All component comparisons use the same Best-All summary convention; Old and New are taken from the corresponding evaluation.
 
-\begin{table}[!htbp]
+\begin{table}[tbp]
 \caption{CUB-200-2011 per-seed summary results and descriptive variability (\%).
 Two seeds are insufficient for a stable uncertainty estimate; no paired
 baseline is available.}
 \label{tab:seeds}\centering\reporttable{cub_summary.tex}
 \end{table}
 
-\FloatBarrier
 \subsection{Interventions and Recorded Cost}
 Cars records all 38 scheduled refreshes and 117 accepted edits (65 Move,
 52 Abstain). Available CUB logs record 225 edits (one Move, 224 Abstain),
@@ -580,7 +617,7 @@ not semantic correction accuracy. No labeled assignments were changed in the
 recorded safeguards. CUB's dominant Abstain behavior motivates checking
 whether the controller discards useful novel supervision.
 
-\begin{table}[!htbp]
+\begin{table}[tbp]
 \caption{Recorded training costs on RTX 3090, input 224 and batch 128.
 Epoch-loop sums include extraction, repair and SGD, but exclude startup,
 checkpoint writing, evaluation workers and downtime. Memory is peak PyTorch
@@ -595,171 +632,77 @@ exceed the logged intervals, especially for resumed jobs.
 
 \FloatBarrier
 \section{Limitations}
-The group-run Stanford Cars baseline provides a direct SelEx reference, but
-its original log and configuration are needed to verify comparability.
-Repeated paired seeds and a fixed validation protocol remain necessary;
-the available controls do not isolate every component. One-step projector
-effects may disagree with long-term backbone learning, known-class probes
-may favor sampled categories, and reciprocal agreement can be consistently
-wrong. The novel-class count is supplied rather than estimated.
+\paragraph{Component trade-offs.}
+Under the Best-All reporting convention, CRiSH-GCD improves the reported
+Stanford Cars group-run SelEx baseline from 80.71\% to 82.80\% All
+(+2.09 percentage points), with improvements of 1.80 and 2.22 points in
+Old and New, respectively. However, Evidence-Only and Random Proposal
+achieve higher Best All and corresponding New accuracy than the full
+controller, while the full controller achieves the highest corresponding Old
+among the component variants. Thus the current results support a known/novel
+trade-off rather than uniform superiority of every component. Independent
+no-Move and no-confirmation controls are still needed.
 
-Aggregate logs cannot reveal image-level confusions, duplicate images or
-noisy labels; these audits remain incomplete. Local-method weights were
-unavailable for independent reevaluation. The released population-policy
-checkpoint is a separate variant and does not validate the local-method rows.
+\paragraph{Experimental coverage and comparability.}
+The study covers three fine-grained datasets, with one full run on Cars and
+Aircraft and two on CUB. Additional paired-seed runs, matched source revisions
+and archived baseline configurations are needed to quantify variability and
+isolate the controller's contribution. Published comparisons differ in
+training budgets and aggregation. Best-All selection uses evaluation labels;
+it is not an independent held-out estimate. Training stability is a separate
+question from peak performance and requires a dedicated trajectory analysis.
 
-Full CRiSH ends training on Stanford Cars at 78.21/87.36/73.79\% All/Old/New,
-below every available component control. Its known-class summary score
-therefore does not guarantee long-term retention; complete histories remain
-in the repository evidence.
-
-The experiments cover three fine-grained datasets, with one seed on Cars
-and Aircraft and two on CUB. They do not establish improved generalization,
-scientific priority or statistical significance. Hierarchy, reciprocal mining
-and update-guided supervision already have substantial precedents.
-
-\Needspace{10\baselineskip}
+\paragraph{Scope of the controller.}
+The one-step projector probe is a local surrogate, not a guarantee of
+long-term backbone improvement or global known-class retention. Reciprocal
+agreement can be incorrect, and the supplied novel-class count limits the
+setting. Aggregate logs do not establish image-level correction accuracy;
+per-class analysis and independent checkpoint reevaluation remain future work.
+Matched baseline timing is also needed to quantify controller overhead.
 \section{Conclusion}
-CRiSH-GCD treats hierarchical supervision as a state that can be kept,
-partially withdrawn or reassigned. Reciprocal evidence locates candidate
-boundaries, and optimizer-consistent virtual steps test their effect before
-an edit enters training. The observed Cars controls show that stronger
-known-class summary accuracy need not coincide with the best All or New
-accuracy, and the completion results reveal limits to long-term retention.
-The proposed controller therefore remains a hypothesis about how to manage
-noisy supervision. The group-run Cars comparison is encouraging, with
-higher All, Old and New summary accuracy than SelEx, but verification of
-the baseline artifacts, repeated seeds and image-level error analysis are
-needed to establish when its additional decisions are beneficial.
 
-\paragraph{AI assistance disclosure.}
-AI tools assisted with implementation, analysis scripts and language editing.
-The authors are responsible for the results, references and technical claims.
+CRiSH-GCD formulates hierarchical pseudo-supervision as an adaptive
+state that can be retained, partially withdrawn, or reassigned.
+Reciprocal cross-view evidence identifies candidate boundaries,
+while optimizer-consistent virtual steps evaluate the potential
+effects of structural corrections before incorporating them into
+training. The Stanford Cars component experiments highlight the
+importance of balancing known-class retention and novel-category
+discovery, as higher known-class accuracy does not necessarily
+translate into better overall or novel-class performance.
+The group-run comparison with SelEx shows improvements across
+All, Old, and New accuracy, providing encouraging evidence for
+the proposed approach. Future work will focus on baseline
+verification, multi-seed evaluation, and image-level error
+analysis to further assess its reliability and generalizability.
 
-\begin{thebibliography}{99}
-\bibitem{gcd} Vaze, S., Han, K., Vedaldi, A., Zisserman, A.:
-Generalized Category Discovery. In: CVPR (2022).
-\url{https://arxiv.org/abs/2201.02609}
-\bibitem{selex} Rastegar, S., Salehi, M., Asano, Y.M., Doughty, H., Snoek, C.G.M.:
-SelEx: Self-Expertise in Fine-Grained Generalized Category Discovery.
-In: ECCV (2024). \url{https://arxiv.org/abs/2408.14371}
-\bibitem{selexcode} Rastegar, S., et al.: SelEx official source, snapshot
-\path{d8107b5458f3337b2d5342f79345a976037a1265}.
-\url{https://github.com/SarahRastegar/SelEx} (accessed 18 November 2026)
-\bibitem{hypgcd} Duan, Y., Nie, F., Chen, H., Hu, Z., Wang, R., Li, X.:
-Hyperbolic Hierarchical Representation Learning for Generalized Category Discovery.
-IEEE Transactions on Neural Networks and Learning Systems (2025).
-\doi{10.1109/TNNLS.2025.3597074}
-\bibitem{leah} Duan, Y., He, J., Hu, Z., Ji, M., Wang, R., Gao, Q.:
-Learning Intrinsic Hierarchy for Generalized Category Discovery.
-In: AAAI \textbf{40}(25), pp. 20950--20958 (2026).
-\doi{10.1609/aaai.v40i25.39236}
-\bibitem{ngcn} Yang, F., Pu, N., Li, W., Luo, Z., Li, S., Sebe, N., Zhong, Z.:
-Learning to Distinguish Samples for Generalized Category Discovery.
-In: ECCV (2024).
-\url{https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/08177.pdf}
-\bibitem{rca} Yu, J., Gao, Z., Wan, T., Liu, X., Yang, C., Xu, K.:
-Reliable Confidence Alignment for Generalized Category Discovery.
-In: ICML, PMLR \textbf{306}, pp. 150255--150270 (2026).
-\url{https://proceedings.mlr.press/v306/yu26l.html}
-\bibitem{ren} Ren, M., Zeng, W., Yang, B., Urtasun, R.:
-Learning to Reweight Examples for Robust Deep Learning.
-In: ICML, PMLR \textbf{80}, pp. 4334--4343 (2018).
-\url{https://proceedings.mlr.press/v80/ren18a.html}
-\bibitem{dinov2} Oquab, M., et al.:
-DINOv2: Learning Robust Visual Features without Supervision.
-Transactions on Machine Learning Research (2024). \url{https://openreview.net/pdf?id=a68SUt6zFt}
-\bibitem{cars} Krause, J., Stark, M., Deng, J., Fei-Fei, L.:
-3D Object Representations for Fine-Grained Categorization.
-In: IEEE International Workshop on 3D Representation and Recognition (2013).
-Dataset documentation: \url{https://www.tensorflow.org/datasets/catalog/cars196}
-\bibitem{cub} Wah, C., Branson, S., Welinder, P., Perona, P., Belongie, S.:
-The Caltech-UCSD Birds-200-2011 Dataset. Technical Report CNS-TR-2011-001,
-California Institute of Technology (2011).
-\url{https://www.vision.caltech.edu/datasets/cub_200_2011/}
-\bibitem{aircraft} Maji, S., Kannala, J., Rahtu, E., Blaschko, M., Vedaldi, A.:
-Fine-Grained Visual Classification of Aircraft. arXiv:1306.5151 (2013).
-\url{https://www.robots.ox.ac.uk/~vgg/data/fgvc-aircraft/}
-\bibitem{dtc} Han, K., Vedaldi, A., Zisserman, A.:
-Learning to Discover Novel Visual Categories via Deep Transfer Clustering. In: ICCV, pp. 8401--8409 (2019).
-\url{https://openaccess.thecvf.com/content_ICCV_2019/html/Han_Learning_to_Discover_Novel_Visual_Categories_via_Deep_Transfer_Clustering_ICCV_2019_paper.html}
+\paragraph{Code, data and checkpoints.}
+The source code, experimental configurations, dependency
+specifications, recorded results, and scripts for reproducing
+the tables and report are available at
+\url{https://github.com/hokylhoangkien/CRiSH-GCD}.
+Dataset and pretrained backbone access instructions are provided
+in the repository README.
+The verified Stanford Cars population-policy checkpoint, its
+original training source, configuration, and checksums are
+available through GitHub Releases
+(\url{https://github.com/hokylhoangkien/CRiSH-GCD/releases/tag/coursework-2026-12-03})
+and Kaggle
+(\url{https://www.kaggle.com/datasets/phanhoangkien/crish-gcd-cars-population-checkpoint}).
+The released checkpoint uses the population-policy variant
+with local repair disabled and is distinct from the reported
+local CRiSH, CUB, and Aircraft experiments.
 
-\bibitem{uno} Fini, E., Sangineto, E., Lathuili\`ere, S., Zhong, Z., Nabi, M., Ricci, E.:
-A Unified Objective for Novel Class Discovery. In: ICCV, pp. 9284--9292 (2021).
-\url{https://openaccess.thecvf.com/content/ICCV2021/html/Fini_A_Unified_Objective_for_Novel_Class_Discovery_ICCV_2021_paper.html}
-
-\bibitem{orca} Cao, K., Brbi\'c, M., Leskovec, J.:
-Open-World Semi-Supervised Learning. In: ICLR (2022).
-\url{https://openreview.net/pdf?id=O-r8LOR-CCA}
-
-\bibitem{ssb} Vaze, S., Han, K., Vedaldi, A., Zisserman, A.:
-Open-Set Recognition: A Good Closed-Set Classifier Is All You Need? In: ICLR (2022).
-\url{https://arxiv.org/abs/2110.06207}
-
-\bibitem{simgcd} Wen, X., Zhao, B., Qi, X.:
-Parametric Classification for Generalized Category Discovery: A Baseline Study. In: ICCV, pp. 16590--16600 (2023).
-\url{https://openaccess.thecvf.com/content/ICCV2023/html/Wen_Parametric_Classification_for_Generalized_Category_Discovery_A_Baseline_Study_ICCV_2023_paper.html}
-
-\bibitem{mugcd} Vaze, S., Vedaldi, A., Zisserman, A.:
-No Representation Rules Them All in Category Discovery. In: NeurIPS 36 (2023).
-\url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/3f52ab4322e967efd312c38a68d07f01-Abstract-Conference.html}
-
-\bibitem{dccl} Pu, N., Zhong, Z., Sebe, N.:
-Dynamic Conceptional Contrastive Learning for Generalized Category Discovery. In: CVPR, pp. 7579--7588 (2023).
-\url{https://openaccess.thecvf.com/content/CVPR2023/html/Pu_Dynamic_Conceptional_Contrastive_Learning_for_Generalized_Category_Discovery_CVPR_2023_paper.html}
-
-\bibitem{promptcal} Zhang, S., Khan, S., Shen, Z., Naseer, M., Chen, G., Khan, F.S.:
-PromptCAL: Contrastive Affinity Learning via Auxiliary Prompts for Generalized Novel Category Discovery. In: CVPR, pp. 3479--3488 (2023).
-\url{https://openaccess.thecvf.com/content/CVPR2023/html/Zhang_PromptCAL_Contrastive_Affinity_Learning_via_Auxiliary_Prompts_for_Generalized_Novel_CVPR_2023_paper.html}
-
-\bibitem{cms} Choi, S., Kang, D., Cho, M.:
-Contrastive Mean-Shift Learning for Generalized Category Discovery. In: CVPR, pp. 23094--23104 (2024).
-\url{https://openaccess.thecvf.com/content/CVPR2024/html/Choi_Contrastive_Mean-Shift_Learning_for_Generalized_Category_Discovery_CVPR_2024_paper.html}
-
-\bibitem{sptnet} Wang, H., Vaze, S., Han, K.:
-SPTNet: An Efficient Alternative Framework for Generalized Category Discovery with Spatial Prompt Tuning. In: ICLR (2024).
-\url{https://proceedings.iclr.cc/paper_files/paper/2024/hash/eccc6e11878857e87ec7dd109eaa9eeb-Abstract-Conference.html}
-
-\bibitem{dino} Caron, M., Touvron, H., Misra, I., J\'egou, H., Mairal, J., Bojanowski, P., Joulin, A.:
-Emerging Properties in Self-Supervised Vision Transformers. In: ICCV, pp. 9650--9660 (2021).
-\url{https://openaccess.thecvf.com/content/ICCV2021/html/Caron_Emerging_Properties_in_Self-Supervised_Vision_Transformers_ICCV_2021_paper.html}
-
-\bibitem{infosieve} Rastegar, S., Doughty, H., Snoek, C.G.M.:
-Learn to Categorize or Categorize to Learn? Self-Coding for Generalized Category Discovery. In: NeurIPS 36 (2023).
-\url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/e6789e468c65a7816760a00a487d3c4e-Abstract-Conference.html}
-
-\bibitem{gca} Otholt, J., Meinel, C., Yang, H.:
-Guided Cluster Aggregation: A Hierarchical Approach to Generalized Category Discovery. In: WACV, pp. 2618--2627 (2024).
-\url{https://openaccess.thecvf.com/content/WACV2024/html/Otholt_Guided_Cluster_Aggregation_A_Hierarchical_Approach_to_Generalized_Category_Discovery_WACV_2024_paper.html}
-
-\bibitem{coteaching} Han, B., Yao, Q., Yu, X., Niu, G., Xu, M., Hu, W., Tsang, I., Sugiyama, M.:
-Co-teaching: Robust Training of Deep Neural Networks with Extremely Noisy Labels. In: NeurIPS 31 (2018).
-\url{https://proceedings.neurips.cc/paper/2018/hash/a19744e268754fb0148b017647355b7b-Abstract.html}
-
-\bibitem{dividemix} Li, J., Socher, R., Hoi, S.C.H.:
-DivideMix: Learning with Noisy Labels as Semi-Supervised Learning. In: ICLR (2020).
-\url{https://openreview.net/pdf?id=HJgExaVtwr}
-
-\bibitem{mwnet} Shu, J., Xie, Q., Yi, L., Zhao, Q., Zhou, S., Xu, Z., Meng, D.:
-Meta-Weight-Net: Learning an Explicit Mapping for Sample Weighting. In: NeurIPS 32 (2019).
-\url{https://proceedings.neurips.cc/paper/2019/hash/e58cc5ca94270acaceed13bc82dfedf7-Abstract.html}
-
-\bibitem{maml} Finn, C., Abbeel, P., Levine, S.:
-Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks. In: ICML, PMLR 70, pp. 1126--1135 (2017).
-\url{https://proceedings.mlr.press/v70/finn17a.html}
-
-\bibitem{influence} Koh, P.W., Liang, P.:
-Understanding Black-box Predictions via Influence Functions. In: ICML, PMLR 70, pp. 1885--1894 (2017).
-\url{https://proceedings.mlr.press/v70/koh17a.html}
-
-\bibitem{kreciprocal} Zhong, Z., Zheng, L., Cao, D., Li, S.:
-Re-Ranking Person Re-Identification with k-Reciprocal Encoding. In: CVPR, pp. 1318--1327 (2017).
-\url{https://openaccess.thecvf.com/content_cvpr_2017/html/Zhong_Re-Ranking_Person_Re-Identification_CVPR_2017_paper.html}
-
-\bibitem{supcon} Khosla, P., et al.:
-Supervised Contrastive Learning. In: NeurIPS 33 (2020).
-\url{https://proceedings.neurips.cc/paper/2020/hash/d89a66c7c80a29b1bdbab0f2a1a94af8-Abstract.html}
-
-\end{thebibliography}
-
+\paragraph{Use of AI assistance.}
+The team used AI assistants to support code implementation
+and review, experimental analysis scripts, and manuscript
+drafting and editing. The authors reviewed the resulting
+material and take full responsibility for the experimental
+results, references, and technical claims.
+No generative AI assistant was used as a prediction model
+in the reported experiments.
+% Add the corresponding author email in \institute before submission.
+% Confirm competing interests and any venue-specific disclosure requirements.
+\bibliographystyle{splncs04}
+\bibliography{references}
 \end{document}

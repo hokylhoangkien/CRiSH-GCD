@@ -1,0 +1,21 @@
+{
+  "status": "downloaded_all_payload_sha256_verified",
+  "dataset": "phanhoangkien/crish-gcd-cars-population-checkpoint",
+  "version": 2,
+  "checkpoint_sha256": "8c7a8752b3445e7f65249201ba1c39490937254f6253a3dba510660e210e378a",
+  "checkpoint_bytes": 346388198,
+  "payload_sha256": {
+    "Apache-2.0.txt": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+    "README.md": "c8f616650eea5d885fe56708bbd5fa46173361d3a45eff37a68abb3187937c03",
+    "backbone_best_ss_all.pt": "8c7a8752b3445e7f65249201ba1c39490937254f6253a3dba510660e210e378a",
+    "config.json": "6497dfe03d28f328e9270071899af3d101b440f2019a95299fde2b07c121bb05",
+    "evaluation_best_ss_all.json": "6bf8c243c357c7e782ff6834007a995cf151a512cb623410d977167686c8cad7",
+    "evaluation_config.json": "28626099f9339f84b39296db70e34592bb258a2fbb6c6416d3cb0232b3ed3077",
+    "model-source.tar.gz.bin": "1075e4b3226af81bd6c47cbbec405c8e9161dc33f8a4c66c854d460db17d6007",
+    "source-provenance.json": "b2d6daff64284598835e238cee1c73ffacc9ad592f472ba08a87dbfb7065a829",
+    "verification.json": "e00c7294bb1a81ae66a83088168969d5f25bc777f477a7fd720b2c7385bb211d",
+    "SHA256SUMS": "7c8ac3e9053864a348b0b1212eaf6b2ead694ca22887e5673d3ce3ca0955d21c"
+  },
+  "public": true,
+  "url": "https://www.kaggle.com/datasets/phanhoangkien/crish-gcd-cars-population-checkpoint"
+}

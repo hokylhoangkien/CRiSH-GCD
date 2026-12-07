@@ -29,7 +29,7 @@ def main():
             z.write(p,p.relative_to(HERE))
     with zipfile.ZipFile(target) as z:
         assert z.testzip() is None
-        for required in ('report.tex','report.pdf','llncs.cls','figures/pipeline.tex',
+        for required in ('report.tex','report.pdf','llncs.cls','references.bib','splncs04.bst','figures/pipeline.tex',
                          'generated/comparison.tex','evidence/supplement/endpoints.csv',
                          'figures/selex_overview.png','figures/SelEx-MIT.txt'):
             assert required in z.namelist(),required

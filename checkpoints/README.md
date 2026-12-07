@@ -34,3 +34,35 @@ Here `--baseline` selects the controller-free evaluation runtime; it does not
 change which method produced the model. The original training schema is kept
 in `config.json`. Use the separate model source to inspect or reproduce that
 policy. The backbone alone cannot resume an optimizer/controller state.
+
+## Kaggle mirror
+
+Download from the [public Kaggle dataset](https://www.kaggle.com/datasets/phanhoangkien/crish-gcd-cars-population-checkpoint).
+Version 2 was downloaded back from Kaggle; all 10 payload files matched their
+SHA-256 checksums (see `results/kaggle_checkpoint.json` in the repository). It is the same population-policy model, with local repair
+disabled, not the local CRiSH/CUB/Aircraft result checkpoints.
+
+```sh
+kaggle datasets download phanhoangkien/crish-gcd-cars-population-checkpoint \
+  -p .cache/kaggle-crish --unzip
+(cd .cache/kaggle-crish && shasum -a 256 -c SHA256SUMS)
+cp .cache/kaggle-crish/model-source.tar.gz.bin .cache/kaggle-crish/model-source.tar.gz
+```
+
+The `.bin` suffix prevents Kaggle from expanding the original source archive;
+copy it to the original filename only after checking its hash. Version 1 expanded the source into
+`model-source/`; use the latest version for the intact archive and complete
+checksum list. `dataset-metadata.json` is Kaggle metadata, not a payload file.
+Install the Kaggle CLI and configure credentials as described in the
+[upload guide](../coursework/SUBMISSION.md), or use the dataset page's Download button.
+From the repository root, evaluate the Kaggle download on prepared Linux CUDA:
+
+```sh
+bash scripts/train_selex.sh evaluate --baseline \
+  --config .cache/kaggle-crish/evaluation_config.json \
+  --checkpoint .cache/kaggle-crish/backbone_best_ss_all.pt
+```
+
+To prepare a future upload, run
+`python3 scripts/prepare_kaggle.py --owner phanhoangkien --output dist/kaggle-next`.
+See [submission and upload details](../coursework/SUBMISSION.md).

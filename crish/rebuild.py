@@ -1,7 +1,7 @@
 """Faithful Euclidean USE rebuild and mass-preserving protected SSE abstention.
 
 Source attribution and third-party notices are recorded in NOTICE and LICENSES/.
-Move semantics are described in btl-dl/report/report.tex; this module never reclusters or uses labels
+Move semantics are described in coursework/report/report.tex; this module never reclusters or uses labels
 of D_U. Keep preserves supplied k-means centers, even if not assignment means.
 """
 from dataclasses import replace

@@ -6,7 +6,7 @@ propose boundaries; Keep, Abstain and Move define candidate edits; a cloned
 projector step and separate legal-label probes decide which edits enter training.
 The implementation uses corrected **Euclidean SelEx** with DINOv2.
 
-[Read the paper](btl-dl/report/report.pdf) · [Overleaf sources](https://github.com/hokylhoangkien/CRiSH-GCD/releases/latest) · [Trained model](checkpoints/README.md)
+[Read the paper](coursework/report/report.pdf) · [Report sources and Overleaf build](coursework/report/README.md) · [Kaggle checkpoint](https://www.kaggle.com/datasets/phanhoangkien/crish-gcd-cars-population-checkpoint) · [Model instructions](checkpoints/README.md) · [Submission checklist](coursework/SUBMISSION.md)
 
 ## Setup
 
@@ -110,8 +110,12 @@ controller state. All/Old/New use one global Hungarian-v2 mapping.
 [Checkpoint instructions](checkpoints/README.md) describe the available Cars
 population-policy model and its original source. It has passed hash verification,
 strict DINOv2 loading and a CPU forward. It is not the model behind the local
-CRiSH, CUB or Aircraft result rows. Download it from the Release, not Git LFS
-or a tracked checkpoint ZIP.
+CRiSH, CUB or Aircraft result rows. Download it from the
+[public Kaggle dataset](https://www.kaggle.com/datasets/phanhoangkien/crish-gcd-cars-population-checkpoint)
+or the original GitHub Release. Kaggle version 2 was downloaded back and all
+10 payload files matched their SHA-256 checksums; the verification record is
+[results/kaggle_checkpoint.json](results/kaggle_checkpoint.json). Model binaries
+and generated submission archives are kept outside Git.
 
 The paper reports recorded local-method summaries and component comparisons.
 It distinguishes source-reported baselines from observed runs and retains
@@ -133,11 +137,14 @@ open. Only CUB has two recorded seeds; no statistical significance is claimed.
 
 CPU tests cover source-loss parity, gradients, protected labels, optimizer/RNG
 isolation, neighborhood edge cases, ablations, loaders, metrics and packaging.
-Each test batch has a 60-second bound. [Report build instructions](btl-dl/report/README.md)
+Each test batch has a 60-second bound. [Report build instructions](coursework/report/README.md)
 regenerate tables, figures, the official LNCS PDF and Overleaf bundle from small evidence files.
 
 The source is organized as `crish/` (controller), `selex_runtime/` (SelEx adapter),
 `gcd_runtime/` (data/checkpoint/evaluation), `configs/`, `scripts/` and `tests/`.
+`coursework/` contains the assignment, submission checklist and report;
+`coursework/report/evidence/` contains the small experiment records.
+`checkpoints/README.md` documents the externally hosted model.
 SelEx is pinned to `d8107b5458f3337b2d5342f79345a976037a1265`.
 Reused components and their licenses are identified in [NOTICE](NOTICE),
 [SelEx MIT](upstream/SelEx/LICENSE), [third-party notices](LICENSES/THIRD_PARTY_NOTICES.txt)

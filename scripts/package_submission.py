@@ -32,10 +32,17 @@ def main():
     parser.add_argument('--zip',action='store_true')
     args=parser.parse_args()
     if args.output.exists():raise SystemExit('Output exists; choose a new --output to preserve it')
-    report=ROOT/'btl-dl/report'
+    report=ROOT/'coursework/report'
     receipt=json.loads((report/'build/build_receipt.json').read_text())
     if receipt['status']!='passed' or sha(report/'report.pdf')!=receipt['pdf_sha256']:
         raise ValueError('Build and verify the report before packaging')
+    for name, expected in receipt['source_sha256'].items():
+        if sha(report/name) != expected:
+            raise ValueError('Report source changed; rebuild PDF and Overleaf bundle: '+name)
+    with zipfile.ZipFile(report/'report-source.zip') as bundle:
+        for name, expected in {**receipt['source_sha256'], 'report.pdf': receipt['pdf_sha256']}.items():
+            if hashlib.sha256(bundle.read(name)).hexdigest() != expected:
+                raise ValueError('Overleaf bundle is stale; rerun package_report.py: '+name)
     model_receipt=json.loads((ROOT/'results/shared_checkpoint.json').read_text())
     model=args.model_dir/'backbone_best_ss_all.pt'
     if (model_receipt['status']!='strict_load_and_cpu_forward_passed'
@@ -74,7 +81,7 @@ for historical training/resume. No dataset accuracy was remeasured locally.
 
 Model identity: Cars population-policy abstention, local repair disabled.
 If present, model/model-source.tar.gz is the separate historical training
-source with its own MODEL_SOURCE_GUIDE.txt; all58 recorded module fingerprints
+source with its own MODEL_SOURCE_GUIDE.txt; all 58 recorded module fingerprints
 match its original revision. The primary source.tar.gz is the local method.
 It is NOT the checkpoint of the local full CRiSH table, CUB or Aircraft.
 Missing local-method model files, source-matched controls, direct image-level

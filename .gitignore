@@ -3,6 +3,9 @@ __pycache__/
 .venv/
 .venv-selex/
 .venv-report/
+.venv-kaggle/
+kaggle.json
+access_token
 .env
 .env.*
 !.env.example
@@ -25,8 +28,8 @@ crish_share/
 *.egg-info/
 /*.tar.gz
 /*.zip
-/btl-dl/*.zip
-/btl-dl/*.tar.gz
-/btl-dl/report/report-source.zip
-/btl-dl/report/build/*
-!/btl-dl/report/build/build_receipt.json
+/coursework/*.zip
+/coursework/*.tar.gz
+/coursework/report/report-source.zip
+/coursework/report/build/*
+!/coursework/report/build/build_receipt.json

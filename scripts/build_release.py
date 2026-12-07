@@ -23,15 +23,16 @@ def release_files():
     reference=json.loads((ROOT/'upstream/SelEx.SNAPSHOT.json').read_text())
     files.extend(SOURCE_ROOT/n for n in reference['files'])
     files.append(ROOT/'upstream/SelEx.SNAPSHOT.json')
-    for p in (ROOT/'btl-dl/report').rglob('*'):
-        relative=p.relative_to(ROOT/'btl-dl/report')
+    for p in (ROOT/'coursework/report').rglob('*'):
+        relative=p.relative_to(ROOT/'coursework/report')
         if (p.is_file() and not any(part.startswith('.') or part=='__pycache__' for part in relative.parts)
-                and relative.parts[0]!='build' and p.suffix in ('.py','.tex','.cls','.bst','.json','.csv','.jsonl','.txt','.md','.pdf','.png')):
+                and relative.parts[0]!='build' and p.suffix in ('.py','.tex','.cls','.bst','.bib','.json','.csv','.jsonl','.txt','.md','.pdf','.png')):
             files.append(p)
-    files.append(ROOT/'btl-dl/description.md')
+    files.append(ROOT/'coursework/description.md')
+    files.append(ROOT/'coursework/SUBMISSION.md')
     files.append(ROOT/'checkpoints/README.md')
-    if (ROOT/'btl-dl/report/report-source.zip').is_file():files.append(ROOT/'btl-dl/report/report-source.zip')
-    for name in ('results/coursework_validation.json','results/portable_validation.json','results/shared_checkpoint.json'):
+    if (ROOT/'coursework/report/report-source.zip').is_file():files.append(ROOT/'coursework/report/report-source.zip')
+    for name in ('results/coursework_validation.json','results/portable_validation.json','results/shared_checkpoint.json','results/kaggle_checkpoint.json'):
         if (ROOT/name).is_file():files.append(ROOT/name)
     return sorted(set(files))
 

@@ -20,7 +20,7 @@ class LayoutTests(unittest.TestCase):
         self.assertFalse((ROOT/'presentation').exists())
         self.assertTrue((ROOT/'upstream/SelEx.SNAPSHOT.json').is_file())
         self.assertFalse((ROOT/'upstream/HypCD').exists())
-        self.assertTrue((ROOT/'btl-dl/report/report.tex').is_file())
+        self.assertTrue((ROOT/'coursework/report/report.tex').is_file())
         profiles = set()
         for path in (ROOT/'configs').glob('*.json'):
             cfg = json.loads(path.read_text())
